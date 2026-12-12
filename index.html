@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Tutoria M3</title>
+<meta name="claude:search" content="Guia de estudo dirigido em português para prova de tutoria de medicina: hemodinâmica e vasos, coração, rins, mecânica respiratória e circulação pulmonar, difusão e transporte de gases, com base no Guyton. Cada objetivo traz resumo, números-chave, armadilhas de prova e perguntas de autoteste com resposta escondida. Parece um caderno de revisão com diagrama da circulação, curva de dissociação da hemoglobina, integração clínica, provas anteriores comentadas e checklist de revisão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: clear, dense, calm; a revision notebook for tomorrow's exam
+   IDEA the circulatory circuit itself: each problem is a station on the loop heart → lungs → body → kidneys
+   PICTURE circuit diagram with numbered stations (top); O2 dissociation curve, lung volume stack, Starling bars inside sections
+   COLOUR white ground, arterial red leads, venous blue supports, amber for "cai na prova"
+   TYPE Archivo 800 titles + Source Sans 3 text
+   LAYOUT first screen: title + circuit left, station list right; stacks on phone; sections one wide column with side boxes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140d10);--ink:light-dark(#1a1214,#f3eced);--mut:light-dark(#5d5357,#b9adb1);--red:light-dark(#b0102c,#ff5a70);--blue:light-dark(#1f3f9a,#8fa8ff);--amb:light-dark(#fff1c7,#3a2c06);--ambk:light-dark(#7a5300,#ffd36a);--line:light-dark(#e6dfe1,#3a2c31);--soft:light-dark(#fbf4f5,#1d1418);--band:light-dark(#b0102c,#5a0a18);--ok:light-dark(#0f7a3d,#4cd98a);--rl:light-dark(#fbd5db,#4a1520);--bl:light-dark(#d9e1fb,#1b2550);--rm:light-dark(#eeaab5,#6e1a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:600;margin:30px 0 8px}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top p.lead{font-size:19px;max-width:34em;opacity:.95;margin-top:14px}
+.circ{width:100%;height:auto;display:block}
+.stations{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+.stations a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px;min-height:52px}
+.stations a:hover,.stations a:focus-visible{background:rgba(255,255,255,.2);outline:2px solid #fff;outline-offset:1px}
+.num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#8a0c22;font:800 19px Archivo,sans-serif}
+.stations b{display:block;font-size:17px}.stations span{font-size:15px;opacity:.9}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+nav.scroll a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--red);color:var(--red)}
+#prog{margin-left:auto;flex:none;align-self:center;font-size:15px;color:var(--mut);white-space:nowrap;padding-left:10px}
+section.prob{border-top:6px solid var(--red)}
+section.prob:nth-of-type(even){background:var(--soft)}
+.ph{display:flex;gap:16px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.ph .num{background:var(--red);color:#fff;width:52px;height:52px;font-size:24px}
+.sub{color:var(--mut);font-size:16px;margin:4px 0 18px}
+.obj{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:18px 0;overflow:hidden}
+.obj>header{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--line)}
+.obj>header h3{margin:0;font-size:19px;flex:1}
+.obj>header small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:400;color:var(--mut);font-size:15px;letter-spacing:0;margin-top:4px}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);white-space:nowrap;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.body{padding:6px 18px 16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px}
+.body ul{margin:0 0 12px;padding-left:20px}.body li{margin:3px 0}
+.side{display:grid;gap:12px;align-content:start}
+.trap{background:var(--amb);border-radius:10px;padding:12px 14px;font-size:16px}
+.trap strong:first-child{display:block;color:var(--ambk);margin-bottom:4px}
+.fx{font-family:Archivo,sans-serif;font-weight:600;font-size:17px;background:var(--soft);border-left:4px solid var(--blue);padding:10px 12px;border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+section.prob:nth-of-type(even) .fx{background:var(--bg)}
+.k{color:var(--red);font-weight:700}
+.v{color:var(--blue);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.q{border-top:1px solid var(--line);padding:10px 0}
+details.q summary{cursor:pointer;font-weight:600;min-height:32px;list-style-position:outside;margin-left:18px}
+details.q summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details.q div{padding:8px 0 4px 18px;color:var(--ink)}
+.quiz{margin-top:26px;border:2px solid var(--blue);border-radius:12px;padding:6px 18px 10px;background:var(--bg)}
+.quiz h3{color:var(--blue);margin-top:14px}
+.fig{position:relative;min-height:300px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Source Sans 3",sans-serif}
+.stack{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.seg{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:6px;color:#fff;font-weight:600}
+.seg span{white-space:nowrap}
+.bars{display:grid;gap:6px;font-size:15px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center}
+.bar i{display:block;height:16px;border-radius:4px}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.ill{margin:20px 0 12px}
+.ill .sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px}
+.ill svg{display:block;width:100%;min-width:560px;height:auto}
+.ill figcaption{font-size:15px;color:var(--mut);margin-top:8px}
+svg .t{fill:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px}
+svg .b{font-weight:700}
+svg .sm{font-size:13px}
+svg .lg{font-size:19px;font-weight:700}
+svg .cm{fill:var(--mut)}
+svg .cr{fill:var(--red)}
+svg .cb{fill:var(--blue)}
+svg .ca{fill:var(--ambk)}
+svg .cw{fill:#fff}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:2}
+svg .lk{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+svg .lr{fill:none;stroke:var(--red);stroke-width:3}
+svg .lb{fill:none;stroke:var(--blue);stroke-width:3}
+svg .la{fill:none;stroke:var(--ambk);stroke-width:3}
+svg .lm{fill:none;stroke:var(--mut);stroke-width:1.5}
+svg .ld{stroke-dasharray:6 5}
+svg .gr{fill:none;stroke:var(--line);stroke-width:1}
+svg .vb{stroke:var(--blue);stroke-width:7;stroke-linecap:round}
+svg .vr{stroke:var(--red);stroke-width:7;stroke-linecap:round}
+svg .fr{fill:var(--red)}
+svg .fb{fill:var(--blue)}
+svg .fp{fill:var(--rl)}
+svg .fq{fill:var(--bl)}
+svg .fy{fill:var(--amb)}
+svg .fs{fill:var(--soft)}
+svg .fw{fill:var(--bg)}
+svg .fd{fill:var(--rm)}
+svg .fl{fill:var(--line)}
+svg .bx{stroke:var(--ink);stroke-width:1.5}
+svg .bxr{stroke:var(--red);stroke-width:6}
+svg .mkk{fill:var(--ink)}
+svg .mkr{fill:var(--red)}
+svg .mkb{fill:var(--blue)}
+svg .mka{fill:var(--ambk)}
+@media(max-width:860px){.top .wrap{grid-template-columns:minmax(0,1fr)}.body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.bar{grid-template-columns:7em minmax(0,1fr) 4em}.obj>header{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mkk"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mkr"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mkb"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mka"/></marker>
+<linearGradient id="gcap" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#c8283f"/><stop offset="1" stop-color="#2d4aa8"/></linearGradient>
+<linearGradient id="gcap2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#2d4aa8"/><stop offset="1" stop-color="#c8283f"/></linearGradient>
+</defs></svg>
+
+
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <h1>Módulo 3: guia dirigido para a prova de tutoria</h1>
+   <p class="lead">Os 5 problemas, objetivo por objetivo, no nível do Guyton: o conceito, os números que caem, as armadilhas e perguntas de autoteste com resposta. Marque cada objetivo quando sentir que domina.</p>
+   <ol class="stations">
+    <li><a href="#p1"><i class="num">1</i><div><b>Hemodinâmica e vasos</b><span>Caps 14 a 17</span></div></a></li>
+    <li><a href="#p2"><i class="num">2</i><div><b>Coração: anatomia, ciclo, condução e regulação</b><span>Anatomia + caps 9, 10 e 20</span></div></a></li>
+    <li><a href="#p3"><i class="num">3</i><div><b>Rins e formação da urina</b><span>Anatomia + caps 26 a 29</span></div></a></li>
+    <li><a href="#p4"><i class="num">4</i><div><b>Ventilação e circulação pulmonar</b><span>Anatomia + caps 37 e 38</span></div></a></li>
+    <li><a href="#p5"><i class="num">5</i><div><b>Difusão, V/Q e transporte de gases</b><span>Caps 39 e 40</span></div></a></li>
+   </ol>
+  </div>
+  <svg class="circ" viewBox="0 0 520 560" role="img" aria-label="Circuito da circulação: coração no centro, pulmões acima (problemas 4 e 5), tecidos e rins abaixo (problemas 1 e 3), coração (problema 2)">
+   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+    <radialGradient id="hg" cx=".35" cy=".3"><stop offset="0" stop-color="#ff6b80"/><stop offset="1" stop-color="#7a0a1d"/></radialGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd2da"/><stop offset="1" stop-color="#f08ea0"/></linearGradient>
+    <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c45a3c"/><stop offset="1" stop-color="#6e2414"/></linearGradient>
+   </defs>
+   <!-- vessels: venous (blue) left, arterial (red-ish white) right -->
+   <path d="M210 250 C120 250 110 150 170 120" fill="none" stroke="#9db3ff" stroke-width="14" stroke-linecap="round" marker-end="url(#ar)" opacity=".95"/>
+   <path d="M350 120 C410 150 400 250 310 250" fill="none" stroke="#ffb3be" stroke-width="14" stroke-linecap="round" marker-end="url(#ar)"/>
+   <path d="M310 320 C430 330 440 430 360 470" fill="none" stroke="#ffb3be" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)"/>
+   <path d="M160 470 C80 430 90 330 210 320" fill="none" stroke="#9db3ff" stroke-width="16" stroke-linecap="round" marker-end="url(#ar)"/>
+   <!-- lungs -->
+   <ellipse cx="260" cy="128" rx="128" ry="16" fill="#000" opacity=".18"/>
+   <path d="M250 40 C200 20 150 60 160 120 C165 150 200 150 248 130z" fill="url(#lg)"/>
+   <path d="M270 40 C320 20 370 60 360 120 C355 150 320 150 272 130z" fill="url(#lg)"/>
+   <path d="M260 10 V60 M260 60 L235 85 M260 60 L285 85" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <!-- heart -->
+   <ellipse cx="262" cy="335" rx="70" ry="12" fill="#000" opacity=".2"/>
+   <path d="M260 330 C200 290 190 230 225 215 C245 207 258 220 260 235 C262 220 275 207 295 215 C330 230 320 290 260 330z" fill="url(#hg)"/>
+   <path d="M232 226 C222 236 222 256 232 270" stroke="#ffc2cb" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <!-- tissues + kidneys -->
+   <rect x="150" y="455" width="220" height="70" rx="22" fill="#ffffff" opacity=".16"/>
+   <g fill="#ffb3be" opacity=".75"><circle cx="190" cy="490" r="7"/><circle cx="214" cy="480" r="5"/><circle cx="236" cy="497" r="8"/><circle cx="260" cy="482" r="6"/></g>
+   <path d="M300 470 C280 470 278 510 300 515 C318 518 316 500 308 492 C318 485 318 470 300 470z" fill="url(#kg)"/>
+   <path d="M340 470 C360 470 362 510 340 515 C322 518 324 500 332 492 C322 485 322 470 340 470z" fill="url(#kg)"/>
+   <!-- station markers -->
+   <g font-family="Archivo,sans-serif" font-weight="800" font-size="26" text-anchor="middle">
+    <circle class="pulse" cx="260" cy="268" r="22" fill="#fff"/><text x="260" y="277" fill="#8a0c22" style="stroke:none">2</text>
+    <circle cx="440" cy="380" r="22" fill="#fff"/><text x="440" y="389" fill="#8a0c22" style="stroke:none">1</text>
+    <circle cx="420" cy="500" r="22" fill="#fff"/><text x="420" y="509" fill="#8a0c22" style="stroke:none">3</text>
+    <circle cx="110" cy="75" r="22" fill="#fff"/><text x="110" y="84" fill="#8a0c22" style="stroke:none">4</text>
+    <circle cx="410" cy="75" r="22" fill="#fff"/><text x="410" y="84" fill="#8a0c22" style="stroke:none">5</text>
+   </g>
+   <style>.pulse{transform-origin:260px 268px;animation:pb 1.1s ease-in-out infinite}@keyframes pb{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}}</style>
+  </svg>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+ <a href="#p1">1 Hemodinâmica</a><a href="#p2">2 Coração</a><a href="#p3">3 Rins</a><a href="#p4">4 Ventilação</a><a href="#p5">5 Gases</a><a href="#clinica">Integração clínica</a><a href="#provas">Provas comentadas</a><a href="#numeros">Números-chave</a><span id="prog">0 de 25 revisados</span>
+</nav>
+
+<!-- ===================== PROBLEMA 1 ===================== -->
+<section class="band prob" id="p1"><div class="wrap">
+ <div class="ph"><i class="num">1</i><h2>Hemodinâmica: pressão, fluxo, resistência e vasos</h2></div>
+ <p class="sub">Guyton caps 14, 15, 16 e 17. A ideia central: o fluxo é dirigido pela diferença de pressão e freado pela resistência, e a resistência é decidida quase toda nas arteríolas.</p>
+
+ <article class="obj" id="o1-1"><header><h3>Princípios hemodinâmicos: pressão, fluxo e resistência<small>Cap. 14</small></h3><label class="chk"><input type="checkbox" data-k="o1-1">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Os 3 princípios básicos da circulação (Guyton):</b></p>
+  <ul>
+   <li>O fluxo para cada tecido é controlado de acordo com a <b>necessidade do tecido</b> (controle local, pelas arteríolas).</li>
+   <li>O <b>débito cardíaco é a soma de todos os fluxos locais</b>; o coração bombeia o que volta a ele.</li>
+   <li>A <b>pressão arterial é controlada de forma independente</b> do fluxo local e do DC (reflexos nervosos, rins).</li>
+  </ul>
+  <p><b>Lei de Ohm do fluxo:</b> o fluxo é proporcional ao gradiente de pressão (não à pressão absoluta) e inversamente proporcional à resistência.</p>
+  <p><b>Lei de Poiseuille:</b> a condutância varia com a <span class="k">quarta potência do raio</span>. Raio ×2 → fluxo ×16. Por isso pequenas mudanças no diâmetro arteriolar (que tem músculo liso forte) controlam o fluxo. O sangue no centro do vaso anda mais rápido (fluxo laminar, perfil parabólico).</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 170" role="img" aria-label="Dobrar o raio do vaso multiplica o fluxo por 16">
+   <rect x="40" y="50" width="240" height="36" rx="18" class="fp bx"/>
+   <line x1="80" y1="68" x2="240" y2="68" class="lr" marker-end="url(#mr)"/>
+   <rect x="340" y="32" width="260" height="72" rx="36" class="fp bx"/>
+   <g class="lr"><line x1="370" y1="46" x2="570" y2="46" marker-end="url(#mr)"/><line x1="370" y1="60" x2="570" y2="60" marker-end="url(#mr)"/><line x1="370" y1="76" x2="570" y2="76" marker-end="url(#mr)"/><line x1="370" y1="90" x2="570" y2="90" marker-end="url(#mr)"/></g>
+   <text x="160" y="122" class="t" text-anchor="middle">raio r</text><text x="160" y="144" class="t b" text-anchor="middle">fluxo = 1</text>
+   <text x="470" y="132" class="t" text-anchor="middle">raio 2r</text><text x="470" y="154" class="t b cr" text-anchor="middle">fluxo = 16 ×</text>
+  </svg></div><figcaption>Lei de Poiseuille: o fluxo depende de r⁴. O dobro do raio dá 16 vezes o fluxo; metade do raio dá 1/16.</figcaption></figure>
+
+  <p><b>Resistências em série</b> somam (R total = R1 + R2 + …): é o caso artéria → arteríola → capilar → vênula → veia. <b>Em paralelo</b>, somam-se as condutâncias (1/R total = 1/R1 + 1/R2 + …): a resistência total é <i>menor</i> que a de qualquer ramo. Remover um órgão (ex.: amputação, nefrectomia) <b>aumenta</b> a resistência periférica total.</p>
+  <p><b>Fluxo laminar × turbulento:</b> turbulência surge com velocidade alta, diâmetro grande, obstrução, ângulos e baixa viscosidade. Número de Reynolds: Re = v·d·ρ/η. Re &gt; 200–400 já dá turbulência em ramificações; &gt; 2000 em vaso reto. Turbulência aumenta a resistência e gera sopros.</p>
+  <p><b>Viscosidade:</b> depende sobretudo do <b>hematócrito</b> (normal ≈ 40–45%). O sangue é ≈ 3× mais viscoso que a água; policitemia aumenta muito a resistência.</p>
+  <p><b>Resistência periférica total</b> ≈ 100 mmHg ÷ 100 mL/s = <b>1 PRU</b> (pode ir de 0,2 a 4). Pulmonar ≈ 0,14 PRU.</p>
+  <p><b>Distribuição e velocidade:</b> 84% do sangue está na circulação sistêmica (<b>64% nas veias</b>, 13% artérias, 7% arteríolas e capilares), 9% nos pulmões, 7% no coração. A área de seção transversa dos capilares (≈ 2500 cm²) é ~1000× a da aorta (2,5 cm²): a velocidade cai de ≈ 33 cm/s na aorta para ≈ 0,3 mm/s nos capilares, dando 1–3 s para as trocas.</p>
+  <p><b>Pressões:</b> aorta média ≈ 100 mmHg (120/80); queda maior nas <b>arteríolas</b>; capilar ≈ 35 (arterial) → 10 mmHg (venoso), média funcional ≈ 17; átrio direito ≈ 0. Pulmonar: 25/8, média 16; capilar pulmonar ≈ 7.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 292" role="img" aria-label="A pressão média cai pouco nas artérias, despenca nas arteríolas e chega a zero nas veias cavas">
+   <rect x="220" y="30" width="80" height="210" class="fy"/>
+   <g class="gr"><line x1="60" y1="173" x2="620" y2="173"/><line x1="60" y1="107" x2="620" y2="107"/><line x1="60" y1="40" x2="620" y2="40"/></g>
+   <line x1="60" y1="240" x2="620" y2="240" class="ln"/>
+   <g class="t sm cm" text-anchor="end"><text x="52" y="245">0</text><text x="52" y="178">40</text><text x="52" y="112">80</text><text x="52" y="45">120</text></g>
+   <text x="8" y="22" class="t sm cm">mmHg</text>
+   <polyline class="lr" stroke-linejoin="round" points="60,107 70,40 80,107 90,40 100,107 110,40 120,107 130,40 140,107 150,45 160,105 170,48 180,104 190,52 200,102 210,58 220,98 235,75 250,100 265,96 280,140 300,182 380,223 460,228 540,233 620,240"/>
+   <polyline class="ln ld" points="60,73 220,82 300,182"/>
+   <g class="t sm" text-anchor="middle"><text x="100" y="262">Aorta</text><text x="180" y="262">Artérias</text><text x="260" y="262" class="b">Arteríolas</text><text x="340" y="262">Capilares</text><text x="420" y="262">Vênulas</text><text x="500" y="262">Veias</text><text x="580" y="262">Cavas</text></g>
+   <text x="100" y="30" class="t sm cr b" text-anchor="middle">120/80</text>
+   <text x="312" y="118" class="t b">maior queda</text><text x="312" y="136" class="t sm">(maior resistência)</text>
+   <text x="352" y="232" class="t sm" text-anchor="middle">35 → 10</text>
+   <text x="612" y="224" class="t sm" text-anchor="end">≈ 0 no AD</text>
+   <text x="60" y="286" class="t sm cm">linha vermelha = pulsátil · tracejada = pressão média</text>
+  </svg></div><figcaption>A pulsação (120/80) vai sendo amortecida, e a pressão média despenca nas arteríolas (faixa amarela), onde está a maior resistência. Nos capilares cai de 35 para 10 mmHg.</figcaption></figure>
+
+  <p><b>Pressão × fluxo:</b> por autorregulação, entre ≈ 70 e 175 mmHg o fluxo tecidual quase não muda (a resistência sobe junto com a pressão). Abaixo de ≈ 20 mmHg (pressão crítica de fechamento) o fluxo cessa.</p>
+ </div><div class="side">
+  <div class="fx">F = ΔP / R &nbsp;·&nbsp; DC = PAM / RPT</div>
+  <div class="fx">F = π·ΔP·r⁴ / (8·η·l)</div>
+  <div class="fx">Condutância = 1 / R</div>
+  <div class="trap"><strong>Cai na prova</strong>Quem mais contribui para a resistência é a <b>arteríola</b>, não o capilar (os capilares estão em paralelo, em número enorme). E o fluxo depende da <b>diferença</b> de pressão, não do valor absoluto.</div>
+  <div class="trap"><strong>Pegadinha</strong>Adicionar vasos em paralelo <b>reduz</b> a resistência total; remover aumenta.</div>
+ </div></div></article>
+
+ <article class="obj" id="o1-2"><header><h3>Características funcionais dos vasos: artérias, arteríolas, capilares, vênulas e veias<small>Cap. 15 (distensibilidade, sistemas arterial e venoso)</small></h3><label class="chk"><input type="checkbox" data-k="o1-2">Revisado</label></header>
+ <div class="body"><div>
+  <div class="scroll"><table>
+   <thead><tr><th>Vaso</th><th>Função</th><th>Detalhe-chave</th></tr></thead>
+   <tbody>
+    <tr><td><b>Artérias</b></td><td>Conduzir sangue sob alta pressão</td><td>Parede forte e elástica; amortecem a pulsação (função de “reservatório de pressão”)</td></tr>
+    <tr><td><b>Arteríolas</b></td><td>Válvulas de controle</td><td>Músculo liso forte; maior queda de pressão; regulam fluxo local e RPT</td></tr>
+    <tr><td><b>Capilares</b></td><td>Trocas</td><td>Parede de uma camada de endotélio, poros; enorme área total</td></tr>
+    <tr><td><b>Vênulas</b></td><td>Coletar dos capilares</td><td>Coalescem gradualmente em veias</td></tr>
+    <tr><td><b>Veias</b></td><td>Condução de volta + <b>reservatório</b></td><td>Baixa pressão, muito complacentes; contêm 64% do volume</td></tr>
+   </tbody></table></div>
+  <h3>Distensibilidade e complacência</h3>
+  <p><b>Distensibilidade</b> = aumento de volume ÷ (aumento de pressão × volume original). Veias são ≈ <b>8×</b> mais distensíveis que artérias. <b>Complacência (capacitância)</b> = aumento de volume ÷ aumento de pressão. Como a veia também tem ≈ 3× o volume, a complacência venosa sistêmica é ≈ <b>24×</b> a arterial.</p>
+  <p><b>Complacência tardia (estresse-relaxamento):</b> após um aumento súbito de volume, o músculo liso se estira lentamente e a pressão volta para perto do normal. Ajuda a tolerar transfusões ou perdas.</p>
+  <p>O <b>simpático</b> contrai sobretudo as veias, empurrando o sangue do reservatório para o coração (aumenta o retorno venoso).</p>
+  <h3>Pulsações de pressão arterial</h3>
+  <p><b>Pressão de pulso</b> = sistólica − diastólica (≈ 40 mmHg). Dois determinantes: <b>volume sistólico</b> e <b>complacência arterial</b>. Aterosclerose e idade reduzem a complacência → pressão de pulso maior. Alterações anormais: estenose aórtica (↓ PP), persistência do canal arterial e regurgitação aórtica (↑ PP, a diastólica cai muito). As pulsações são amortecidas até sumirem nos capilares.</p>
+  <p><b>Medida:</b> método auscultatório com sons de Korotkoff (aparecimento = sistólica; abafamento/desaparecimento = diastólica). A <b>PAM</b> fica mais perto da diastólica (≈ 60% diastólica + 40% sistólica), porque a diástole dura mais.</p>
+  <h3>Veias e pressão venosa</h3>
+  <ul>
+   <li><b>Pressão venosa central</b> (átrio direito) ≈ 0 mmHg; é o equilíbrio entre a capacidade do coração de bombear e o retorno venoso. Sobe na insuficiência cardíaca e com ↑ volume; pode ir a 20–30 mmHg.</li>
+   <li>Veias periféricas ≈ 4–6 mmHg acima do átrio direito; veias do pescoço colapsam em pé.</li>
+   <li><b>Pressão hidrostática:</b> em pé e parado, a pressão nas veias do pé chega a ≈ 90 mmHg. Andando, a <b>bomba muscular</b> com as <b>válvulas venosas</b> baixa para &lt; 20–25 mmHg. Válvulas incompetentes → varizes, edema.</li>
+   <li><b>Reservatórios de sangue:</b> baço, fígado, grandes veias abdominais e plexo venoso subcutâneo.</li>
+  </ul>
+ </div><div class="side">
+  <div class="fx">Complacência = ΔV / ΔP</div>
+  <div class="fx">PP = PAS − PAD &nbsp;·&nbsp; PAM ≈ PAD + ⅓ PP</div>
+  <div class="trap"><strong>Cai na prova</strong>Complacência venosa ≈ 24× a arterial. Veias = reservatório; arteríolas = resistência; capilares = troca.</div>
+  <div class="trap"><strong>Pegadinha</strong>Pressão de pulso alta no idoso não é só “coração forte”: é <b>parede rígida</b> (complacência baixa).</div>
+ </div></div></article>
+
+ <article class="obj" id="o1-3"><header><h3>Microcirculação, forças de Starling e linfa<small>Cap. 16</small></h3><label class="chk"><input type="checkbox" data-k="o1-3">Revisado</label></header>
+ <div class="body"><div>
+  <p>Arteríola → <b>metarteríola</b> → <b>esfíncteres pré-capilares</b> → capilares → vênula. A <b>vasomotion</b> (abre-fecha intermitente dos esfíncteres) é regulada principalmente pelo <b>oxigênio</b> tecidual.</p>
+  <p>Capilar: diâmetro 4–9 µm, parede ≈ 0,5 µm. Substâncias <b>lipossolúveis</b> (O₂, CO₂) atravessam a membrana diretamente; as <b>hidrossolúveis</b> (água, íons, glicose) passam pelas <b>fendas intercelulares</b> (6–7 nm). Variações: cérebro com junções oclusivas (barreira hematoencefálica); fígado com fendas largas (sinusoides); glomérulo com fenestras.</p>
+  <p>A troca principal é por <b>difusão</b>. A filtração/reabsorção de líquido é regida pelas <b>forças de Starling</b>:</p>
+  <ul>
+   <li><b>Pc</b> pressão hidrostática capilar: empurra para fora.</li>
+   <li><b>Pif</b> pressão do líquido intersticial (≈ −3 mmHg, negativa): puxa para fora.</li>
+   <li><b>πp</b> pressão coloidosmótica (oncótica) do plasma ≈ 28 mmHg (75% pela albumina): puxa para dentro.</li>
+   <li><b>πif</b> pressão oncótica intersticial ≈ 8 mmHg: puxa para fora.</li>
+  </ul>
+  <p>Extremidade arterial: forças para fora 30 + 3 + 8 = 41; para dentro 28 → <b>filtração 13 mmHg</b>. Extremidade venosa: 10 + 3 + 8 = 21 contra 28 → <b>reabsorção 7 mmHg</b>. Na média, sobra um pequeno excesso de filtração (≈ 0,3 mmHg, ≈ 2 mL/min) que volta pela <b>linfa</b>.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 300" role="img" aria-label="Capilar filtra líquido na extremidade arterial e reabsorve na venosa; o excesso volta pela linfa">
+   <rect x="0" y="40" width="640" height="210" class="fs"/>
+   <text x="12" y="62" class="t sm cm">Interstício: Pif −3 · πif 8</text>
+   <line x1="330" y1="140" x2="330" y2="78" class="la ld" marker-end="url(#ma)"/>
+   <text x="340" y="70" class="t sm ca b">linfa leva o excesso (2–3 L/dia)</text>
+   <line x1="20" y1="175" x2="82" y2="175" stroke="#c8283f" stroke-width="20" stroke-linecap="round"/>
+   <line x1="558" y1="175" x2="620" y2="175" stroke="#2d4aa8" stroke-width="20" stroke-linecap="round"/>
+   <rect x="80" y="150" width="480" height="50" rx="25" fill="url(#gcap)"/>
+   <text x="110" y="181" class="t b cw">Pc 30</text>
+   <text x="530" y="181" class="t b cw" text-anchor="end">Pc 10</text>
+   <text x="320" y="181" class="t sm cw" text-anchor="middle">πp 28 puxa para dentro</text>
+   <g class="lr"><line x1="140" y1="146" x2="140" y2="104" marker-end="url(#mr)"/><line x1="185" y1="146" x2="185" y2="104" marker-end="url(#mr)"/><line x1="230" y1="146" x2="230" y2="104" marker-end="url(#mr)"/></g>
+   <g class="lb"><line x1="420" y1="100" x2="420" y2="144" marker-end="url(#mb)"/><line x1="465" y1="100" x2="465" y2="144" marker-end="url(#mb)"/><line x1="510" y1="100" x2="510" y2="144" marker-end="url(#mb)"/></g>
+   <text x="185" y="96" class="t b cr" text-anchor="middle">Filtração +13</text>
+   <text x="465" y="92" class="t b cb" text-anchor="middle">Reabsorção −7</text>
+   <text x="40" y="222" class="t sm cm">arteríola</text><text x="600" y="222" class="t sm cm" text-anchor="end">vênula</text>
+   <text x="170" y="242" class="t sm b" text-anchor="middle">extremidade arterial</text>
+   <text x="470" y="242" class="t sm b" text-anchor="middle">extremidade venosa</text>
+   <text x="320" y="282" class="t" text-anchor="middle">Saldo médio ≈ +0,3 mmHg → ≈ 2 mL/min de excesso → linfa</text>
+  </svg></div><figcaption>No começo do capilar a pressão hidrostática vence a oncótica (filtra); no fim, a oncótica vence (reabsorve). Se alguma força muda, sobra líquido: edema.</figcaption></figure>
+
+  <p><b>Linfa:</b> ≈ 100 mL/h (2–3 L/dia); devolve proteínas e excesso de líquido. Ducto torácico drena a maior parte. Fluxo aumenta com ↑ pressão intersticial; bomba linfática (contração intrínseca + compressão externa).</p>
+  <p><b>Edema</b> por: ↑ Pc (insuficiência cardíaca, obstrução venosa), ↓ πp (hipoalbuminemia: cirrose, síndrome nefrótica, desnutrição), ↑ permeabilidade (Kf; inflamação, queimadura) e obstrução linfática.</p>
+ </div><div class="side">
+  <div class="fx">Filtração = Kf × [(Pc − Pif) − (πp − πif)]</div>
+  <div class="bars" aria-label="Forças de Starling na extremidade arterial">
+   <div class="bar"><span>Pc (arterial)</span><i style="width:73%;background:var(--red)"></i><b>30</b></div>
+   <div class="bar"><span>−Pif</span><i style="width:8%;background:var(--red)"></i><b>3</b></div>
+   <div class="bar"><span>πif</span><i style="width:20%;background:var(--red)"></i><b>8</b></div>
+   <div class="bar"><span>πp (para dentro)</span><i style="width:68%;background:var(--blue)"></i><b>28</b></div>
+   <div class="bar"><span>Saldo arterial</span><i style="width:32%;background:var(--ambk)"></i><b>+13</b></div>
+  </div>
+  <p class="cap">Valores em mmHg, extremidade arterial do capilar (Guyton).</p>
+  <div class="trap"><strong>Cai na prova</strong>Diga as 4 forças, o sentido de cada uma e um exemplo clínico de edema para cada.</div>
+ </div></div></article>
+
+ <article class="obj" id="o1-4"><header><h3>Distribuição do fluxo aos tecidos: controle local e humoral<small>Cap. 17</small></h3><label class="chk"><input type="checkbox" data-k="o1-4">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Controle agudo</b> (segundos a minutos), por mudança do diâmetro de arteríolas, metarteríolas e esfíncteres:</p>
+  <ul>
+   <li><b>Teoria vasodilatadora:</b> ↑ metabolismo ou ↓ O₂ libera <b>adenosina</b> (principal, sobretudo no coração), CO₂, ácido lático, ADP/AMP, K⁺, H⁺, histamina.</li>
+   <li><b>Teoria da falta de O₂ (e nutrientes):</b> o músculo liso precisa de O₂ para se contrair; sem ele, relaxa.</li>
+   <li><b>Hiperemia reativa:</b> após ocluir o fluxo, ele volta acima do normal, “pagando a dívida” de O₂.</li>
+   <li><b>Hiperemia ativa:</b> tecido mais ativo (músculo em exercício, glândula) → fluxo ↑.</li>
+   <li><b>Autorregulação</b> do fluxo quando a pressão muda: <b>metabólica</b> (pressão sobe → excesso de fluxo lava metabólitos → constrição) e <b>miogênica</b> (estiramento do músculo liso abre canais de Ca²⁺ e ele contrai; efeito Bayliss).</li>
+   <li><b>Endotélio:</b> <b>óxido nítrico</b> (eNOS; estimulado pelo cisalhamento do fluxo; age via GMPc) dilata as artérias a montante (“vasodilatação mediada por fluxo”). <b>Endotelina</b>: vasoconstritor muito potente liberado com lesão do endotélio.</li>
+  </ul>
+  <p><b>Mecanismos especiais:</b> rim (feedback tubuloglomerular), cérebro (CO₂ e H⁺ dilatam fortemente), pele (temperatura, via simpático).</p>
+  <p><b>Controle a longo prazo</b> (dias a meses): mudança na <b>quantidade de vasos</b> (angiogênese por VEGF, FGF, angiogenina, estimulada por falta de O₂) e <b>circulação colateral</b>. Recém-nascido prematuro em O₂ alto: regressão vascular e depois crescimento excessivo na retina (fibroplasia retrolenticular).</p>
+  <p><b>Controle humoral:</b></p>
+  <ul>
+   <li><b>Vasoconstritores:</b> noradrenalina e adrenalina (α; a adrenalina dilata via β2 no músculo e coração), <b>angiotensina II</b> (arteríolas, ↑ RPT), <b>vasopressina/ADH</b> (talvez o mais potente), endotelina.</li>
+   <li><b>Vasodilatadores:</b> bradicinina, histamina (ambas ↑ permeabilidade capilar).</li>
+   <li><b>Íons:</b> ↑ Ca²⁺ contrai; ↑ K⁺, ↑ Mg²⁺, ↑ H⁺ (leve) e ↑ CO₂ dilatam (CO₂ muito forte no cérebro); citrato e acetato dilatam.</li>
+  </ul>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Diferença entre controle <b>agudo</b> (diâmetro) e <b>a longo prazo</b> (número de vasos). Adenosina = vasodilatador metabólico mais citado do coração.</div>
+  <div class="trap"><strong>Pegadinha</strong>Angiotensina II e vasopressina contraem; bradicinina e histamina dilatam. Hipóxia <b>dilata</b> vasos sistêmicos, mas <b>contrai</b> os pulmonares (Problema 4).</div>
+ </div></div></article>
+
+ <div class="quiz"><h3>Autoteste do Problema 1</h3>
+  <details class="q"><summary>Se o raio de uma arteríola cai pela metade, o que acontece com o fluxo (mesma ΔP)?</summary><div>Cai 16 vezes (r⁴: ½⁴ = 1/16). A resistência sobe 16×.</div></details>
+  <details class="q"><summary>Por que os capilares, sendo os vasos mais finos, não são os maiores responsáveis pela resistência total?</summary><div>Porque estão em paralelo em número enorme (área total ≈ 2500 cm²); a resistência em paralelo é menor que a de cada um. A maior queda de pressão ocorre nas arteríolas.</div></details>
+  <details class="q"><summary>Um idoso tem PA 170/80. Explique a pressão de pulso.</summary><div>PP = 90 mmHg, aumentada por ↓ complacência arterial (arteriosclerose): o mesmo volume sistólico gera maior aumento de pressão.</div></details>
+  <details class="q"><summary>Paciente com síndrome nefrótica tem edema. Qual força de Starling mudou?</summary><div>↓ pressão oncótica do plasma (perda de albumina) → menos força puxando líquido para o capilar → filtração supera reabsorção.</div></details>
+  <details class="q"><summary>O que é hiperemia reativa?</summary><div>Aumento do fluxo acima do normal logo após um período de oclusão, proporcional à duração do bloqueio; paga a “dívida” de O₂ e lava metabólitos vasodilatadores.</div></details>
+ </div>
+</div></section>
+
+<!-- ===================== PROBLEMA 2 ===================== -->
+<section class="band prob" id="p2"><div class="wrap">
+ <div class="ph"><i class="num">2</i><h2>Coração: anatomia, ciclo, valvas, condução e regulação</h2></div>
+ <p class="sub">Livro de Anatomia + Guyton caps 9, 10 e 20. Tudo se encaixa num ciclo: elétrico (cap 10) dispara o mecânico (cap 9), que gera o débito (cap 20).</p>
+
+ <article class="obj" id="o2-1"><header><h3>Anatomia macroscópica do coração<small>Livro de Anatomia</small></h3><label class="chk"><input type="checkbox" data-k="o2-1">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Localização:</b> mediastino médio, ⅔ à esquerda da linha mediana; ápice no <b>5º espaço intercostal esquerdo, na linha hemiclavicular</b>; base (átrios) voltada para trás e para a direita. Faces: <b>esternocostal</b> (principalmente VD), <b>diafragmática</b> (principalmente VE), pulmonares.</p>
+  <p><b>Pericárdio:</b> fibroso (externo, preso ao diafragma) + seroso (lâmina parietal e lâmina visceral = epicárdio). Entre elas, a <b>cavidade pericárdica</b> com pouco líquido (tamponamento se acumular). Parede: epicárdio, miocárdio, endocárdio.</p>
+  <p><b>Sulcos:</b> coronário (atrioventricular), interventriculares anterior e posterior, onde correm os vasos coronários.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Câmara</th><th>Recebe / envia</th><th>Marcas anatômicas</th></tr></thead>
+   <tbody>
+    <tr><td><b>Átrio direito</b></td><td>VCS, VCI, seio coronário</td><td>Aurícula, músculos pectíneos, crista terminal, <b>fossa oval</b> (forame oval fetal), nó SA na junção com a VCS</td></tr>
+    <tr><td><b>Ventrículo direito</b></td><td>Valva tricúspide → valva pulmonar → tronco pulmonar</td><td>Trabéculas cárneas, 3 músculos papilares, cordas tendíneas, <b>trabécula septomarginal</b> (leva o ramo direito do feixe), cone arterial (infundíbulo)</td></tr>
+    <tr><td><b>Átrio esquerdo</b></td><td>4 veias pulmonares</td><td>Parede lisa, aurícula esquerda</td></tr>
+    <tr><td><b>Ventrículo esquerdo</b></td><td>Valva mitral → valva aórtica → aorta</td><td>Parede 2–3× mais espessa que a do VD, 2 músculos papilares (anterior e posterior), vestíbulo da aorta</td></tr>
+   </tbody></table></div>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 420" role="img" aria-label="Trajeto do sangue: veias cavas, átrio direito, tricúspide, ventrículo direito, valva pulmonar, pulmões, veias pulmonares, átrio esquerdo, mitral, ventrículo esquerdo, valva aórtica, aorta, corpo">
+   <rect x="250" y="10" width="140" height="46" rx="12" class="fs bx"/><text x="320" y="39" class="t b" text-anchor="middle">Pulmões</text>
+   <rect x="250" y="372" width="140" height="40" rx="12" class="fs bx"/><text x="320" y="397" class="t b" text-anchor="middle">Corpo</text>
+   <rect x="120" y="90" width="140" height="110" rx="18" class="fq bx"/>
+   <rect x="120" y="215" width="140" height="130" rx="18" class="fq bx"/>
+   <rect x="380" y="90" width="140" height="110" rx="18" class="fp bx"/>
+   <rect x="380" y="215" width="140" height="150" rx="18" class="fp bxr"/>
+   <g class="t" text-anchor="middle"><text x="190" y="140">Átrio</text><text x="190" y="160">direito</text><text x="190" y="275">Ventrículo</text><text x="190" y="295">direito</text><text x="450" y="140">Átrio</text><text x="450" y="160">esquerdo</text><text x="450" y="280">Ventrículo</text><text x="450" y="300">esquerdo</text></g>
+   <text x="450" y="326" class="t sm cm" text-anchor="middle">parede espessa</text>
+   <path d="M250 392 L30 392 L30 145 L114 145" class="lb" marker-end="url(#mb)"/>
+   <text x="140" y="384" class="t sm cb b" text-anchor="middle">Veias cavas</text>
+   <path d="M260 285 L295 285 L295 62" class="lb" marker-end="url(#mb)"/>
+   <text x="302" y="180" class="t sm cb">A. pulmonar</text>
+   <path d="M390 33 L610 33 L610 145 L526 145" class="lr" marker-end="url(#mr)"/>
+   <text x="500" y="25" class="t sm cr b" text-anchor="middle">Veias pulmonares</text>
+   <path d="M380 300 L345 300 L345 366" class="lr" marker-end="url(#mr)"/>
+   <text x="338" y="325" class="t sm cr b" text-anchor="end">Aorta</text>
+   <line x1="150" y1="207" x2="230" y2="207" class="vb"/><text x="112" y="212" class="t sm b" text-anchor="end">Tricúspide</text>
+   <line x1="410" y1="207" x2="490" y2="207" class="vr"/><text x="528" y="212" class="t sm b">Mitral</text>
+   <line x1="283" y1="82" x2="307" y2="82" class="vb"/><text x="278" y="84" class="t sm b" text-anchor="end">Valva pulmonar</text>
+   <line x1="333" y1="352" x2="357" y2="352" class="vr"/><text x="328" y="362" class="t sm b" text-anchor="end">Valva aórtica</text>
+  </svg></div><figcaption>Lado direito (azul) recebe o sangue venoso e manda aos pulmões; lado esquerdo (vermelho) recebe o sangue oxigenado e manda ao corpo. As barras grossas são as 4 valvas.</figcaption></figure>
+<p style="margin-top:12px"><b>Esqueleto fibroso:</b> quatro anéis fibrosos que sustentam as valvas e <b>isolam eletricamente</b> átrios de ventrículos (a única passagem é o feixe AV).</p>
+  <p><b>Irrigação:</b> as coronárias saem dos seios da aorta e enchem na <b>diástole</b>.</p>
+  <ul>
+   <li><b>Coronária direita:</b> ramo do nó SA (≈ 60%), marginal direita, ramo do nó AV, e geralmente a <b>interventricular posterior</b> (dominância direita na maioria).</li>
+   <li><b>Coronária esquerda:</b> <b>interventricular anterior (descendente anterior)</b> e <b>circunflexa</b> (marginal esquerda).</li>
+   <li><b>Drenagem:</b> seio coronário (veias cardíacas magna, média e parva) → átrio direito; veias cardíacas anteriores e mínimas.</li>
+  </ul>
+  <p><b>Inervação:</b> plexo cardíaco: simpático (T1–T4/T5) e parassimpático (vago).</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Valva tricúspide entre AD e VD; mitral (bicúspide) entre AE e VE. Semilunares: pulmonar e aórtica. Músculos papilares + cordas existem só nas AV.</div>
+  <div class="trap"><strong>Pegadinha</strong>A face diafragmática é principalmente VE; a esternocostal, principalmente VD (o VD é a câmara mais anterior).</div>
+ </div></div></article>
+
+ <article class="obj" id="o2-2"><header><h3>Dinâmica do funcionamento cardíaco: ciclo, volumes, DC, pré e pós-carga, retorno venoso<small>Caps 9 e 20</small></h3><label class="chk"><input type="checkbox" data-k="o2-2">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Músculo cardíaco:</b> estriado, fibras ligadas por <b>discos intercalados</b> com <b>junções comunicantes (gap)</b> → funciona como <b>sincício</b> (atrial e ventricular separados pelo tecido fibroso). Potencial de ação ventricular ≈ 105 mV com <b>platô</b> de ≈ 0,2–0,3 s, pela entrada lenta de Ca²⁺ (canais tipo L) e ↓ permeabilidade ao K⁺. Fases: 0 (Na⁺ rápido), 1 (repolarização inicial), 2 (platô de Ca²⁺), 3 (saída de K⁺), 4 (repouso −90 mV). <b>Período refratário</b> ≈ 0,25–0,30 s no ventrículo: impede tetania.</p>
+  <p><b>Acoplamento excitação-contração:</b> o PA entra pelos túbulos T, o Ca²⁺ extracelular entra e dispara a liberação de Ca²⁺ do retículo sarcoplasmático (receptores de rianodina). A força depende muito do Ca²⁺ do LEC.</p>
+  <h3>Ciclo cardíaco (FC 72 → ciclo ≈ 0,83 s)</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>Fase</th><th>Valvas</th><th>O que acontece</th></tr></thead>
+   <tbody>
+    <tr><td>Enchimento rápido</td><td>AV abertas, semilunares fechadas</td><td>1º terço da diástole; a maior parte do enchimento</td></tr>
+    <tr><td>Diástase</td><td>AV abertas</td><td>2º terço; pouco sangue passa</td></tr>
+    <tr><td>Sístole atrial</td><td>AV abertas</td><td>Último terço; acrescenta ≈ 20% do enchimento (“bomba de escorva”)</td></tr>
+    <tr><td><b>Contração isovolumétrica</b></td><td><b>Todas fechadas</b></td><td>Pressão sobe sem mudar volume (0,02–0,03 s); VE precisa passar de ≈ 80 mmHg</td></tr>
+    <tr><td>Ejeção</td><td>Semilunares abertas</td><td>Rápida (≈ 70% no 1º terço) e lenta (30% nos ⅔ seguintes)</td></tr>
+    <tr><td><b>Relaxamento isovolumétrico</b></td><td><b>Todas fechadas</b></td><td>Pressão cai sem mudar volume (0,03–0,06 s), até abrir a AV</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px"><b>Diástole ocupa ≈ ⅔ do ciclo</b> em repouso. Com FC alta, a diástole é a que mais encurta (com FC 3× maior, a sístole passa a ≈ 65% do ciclo), o que prejudica o enchimento e a perfusão coronária.</p>
+  <p><b>Ondas de pressão atrial:</b> <b>a</b> (contração atrial; AD 4–6, AE 7–8 mmHg), <b>c</b> (abaulamento das AV no início da contração ventricular), <b>v</b> (enchimento atrial durante a sístole, com AV fechadas). Na aorta, a <b>incisura dicrótica</b> marca o fechamento da valva aórtica.</p>
+  <p><b>ECG e ciclo:</b> P → contração atrial; QRS → início da sístole ventricular; T → repolarização, pouco antes do fim da contração.</p>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 352" role="img" aria-label="Ciclo cardíaco: pressões da aorta, ventrículo e átrio esquerdos e volume ventricular ao longo das seis fases">
+   <rect x="70" y="24" width="69" height="20" class="fy"/><rect x="139" y="24" width="34" height="20" class="fs"/><rect x="173" y="24" width="186" height="20" class="fy"/><rect x="359" y="24" width="55" height="20" class="fs"/><rect x="414" y="24" width="83" height="20" class="fy"/><rect x="497" y="24" width="123" height="20" class="fs"/>
+   <g class="t sm b" text-anchor="middle"><text x="104" y="39">1</text><text x="156" y="39">2</text><text x="266" y="39">3</text><text x="386" y="39">4</text><text x="455" y="39">5</text><text x="558" y="39">6</text></g>
+   <g class="lm ld"><line x1="139" y1="44" x2="139" y2="325"/><line x1="173" y1="44" x2="173" y2="325"/><line x1="359" y1="44" x2="359" y2="325"/><line x1="414" y1="44" x2="414" y2="325"/></g>
+   <g class="t sm"><text x="137" y="16" text-anchor="end">fecha mitral · B1</text><text x="175" y="16">abre aórtica</text><text x="357" y="16" text-anchor="end">fecha aórtica · B2</text><text x="416" y="16">abre mitral</text></g>
+   <line x1="70" y1="44" x2="70" y2="325" class="ln"/>
+   <g class="t sm cm" text-anchor="end"><text x="62" y="254">0</text><text x="62" y="190">40</text><text x="62" y="126">80</text><text x="62" y="62">120</text></g>
+   <line x1="70" y1="262" x2="620" y2="262" class="gr"/>
+   <path d="M70 112 L173 122 C200 75 230 62 250 62 C300 65 340 82 359 95 L366 102 L376 92 C450 100 540 112 620 114" class="lr"/>
+   <path d="M70 242 C100 240 120 234 139 234 C150 230 165 170 173 122 C200 70 230 58 250 58 C300 60 340 80 359 92 C380 150 400 230 414 244 C450 248 500 246 620 242" class="ln" stroke-width="2.5"/>
+   <path d="M70 244 C90 244 100 236 110 236 C120 236 130 244 139 244 L160 238 L175 246 C250 244 350 236 405 233 C415 233 430 246 450 246 L620 244" class="lb" stroke-width="2"/>
+   <path d="M70 284 C100 282 120 278 139 278 L173 278 C220 300 300 318 359 320 L414 320 C440 300 470 290 497 287 L620 284" class="la"/>
+   <text x="372" y="88" class="t sm cr">incisura</text>
+   <text x="612" y="306" class="t sm ca" text-anchor="end">volume do VE</text>
+   <g class="t sm"><line x1="80" y1="342" x2="100" y2="342" class="lr"/><text x="106" y="347">Aorta</text><line x1="170" y1="342" x2="190" y2="342" class="ln"/><text x="196" y="347">Ventrículo E</text><line x1="300" y1="342" x2="320" y2="342" class="lb"/><text x="326" y="347">Átrio E</text><line x1="400" y1="342" x2="420" y2="342" class="la"/><text x="426" y="347">Volume do VE</text></g>
+  </svg></div><figcaption>Fases: 1 sístole atrial · 2 contração isovolumétrica · 3 ejeção · 4 relaxamento isovolumétrico · 5 enchimento rápido · 6 diástase. Nas fases 2 e 4 o volume fica parado (todas as valvas fechadas).</figcaption></figure>
+<h3>Definições que caem</h3>
+  <ul>
+   <li><b>VDF</b> (volume diastólico final) ≈ 110–120 mL; <b>VSF</b> ≈ 40–50 mL; <b>VS = VDF − VSF</b> ≈ 70 mL.</li>
+   <li><b>Fração de ejeção = VS / VDF</b> ≈ 60% (55–70%). VDF pode ir a 150–180 mL e VSF cair a 10–20 mL em esforço.</li>
+   <li><b>Frequência cardíaca</b> ≈ 60–100 bpm (72 em repouso).</li>
+   <li><b>Débito cardíaco = VS × FC</b> ≈ 5 L/min (homem ≈ 5,6; mulher ≈ 4,9).</li>
+   <li><b>Índice cardíaco = DC ÷ superfície corporal</b> ≈ 3 L/min/m²; diminui com a idade (≈ 2,4 aos 80 anos). Corrige o DC pelo tamanho da pessoa.</li>
+   <li><b>Pré-carga:</b> grau de tensão do músculo quando começa a contrair = pressão (ou volume) diastólica final. Determinada sobretudo pelo <b>retorno venoso</b>.</li>
+   <li><b>Pós-carga:</b> carga contra a qual o ventrículo ejeta = pressão na aorta (ou artéria pulmonar), ligada à resistência vascular.</li>
+  </ul>
+  <p><b>Alça pressão-volume do VE:</b> fase I enchimento (VSF 50 → VDF 120), II contração isovolumétrica, III ejeção, IV relaxamento isovolumétrico. A área da alça é o <b>trabalho externo</b>. Eficiência do coração ≈ 20–25%. O VD faz ≈ 1/6 do trabalho do VE.</p>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 300" role="img" aria-label="Alça pressão-volume do ventrículo esquerdo com as quatro fases e o volume sistólico">
+   <line x1="80" y1="20" x2="80" y2="260" class="ln"/><line x1="80" y1="260" x2="600" y2="260" class="ln"/>
+   <text x="88" y="16" class="t sm cm">Pressão (mmHg)</text><text x="600" y="296" class="t sm cm" text-anchor="end">Volume do VE (mL)</text>
+   <path d="M230 252 C300 254 380 250 440 244 L440 132 C420 80 340 60 300 64 C260 68 240 90 230 100 Z" class="fp"/>
+   <path d="M230 252 C300 254 380 250 440 244 L440 132 C420 80 340 60 300 64 C260 68 240 90 230 100 Z" class="lr"/>
+   <line x1="232" y1="36" x2="438" y2="36" class="ln" marker-start="url(#mk)" marker-end="url(#mk)"/>
+   <text x="335" y="28" class="t b" text-anchor="middle">VS = 120 − 50 = 70 mL</text>
+   <g class="t sm" text-anchor="middle"><text x="230" y="280">VSF 50</text><text x="440" y="280">VDF 120</text></g>
+   <text x="335" y="238" class="t b" text-anchor="middle">I enchimento</text>
+   <text x="452" y="182" class="t b">II contração</text><text x="452" y="200" class="t b">isovolumétrica</text>
+   <text x="335" y="110" class="t b" text-anchor="middle">III ejeção</text>
+   <text x="218" y="160" class="t b" text-anchor="end">IV relaxamento</text><text x="218" y="178" class="t b" text-anchor="end">isovolumétrico</text>
+   <g class="fr"><circle cx="230" cy="252" r="5"/><circle cx="440" cy="244" r="5"/><circle cx="440" cy="132" r="5"/><circle cx="230" cy="100" r="5"/></g>
+   <g class="t sm cm"><text x="222" y="250" text-anchor="end">abre mitral</text><text x="448" y="240">fecha mitral</text><text x="448" y="128">abre aórtica</text><text x="222" y="96" text-anchor="end">fecha aórtica</text></g>
+  </svg></div><figcaption>A largura da alça é o volume sistólico e a área é o trabalho do VE. ↑ pré-carga alarga a alça para a direita; ↑ pós-carga eleva a fase III e estreita a alça.</figcaption></figure>
+<h3>Débito cardíaco e retorno venoso (cap 20)</h3>
+  <p>Em regime estável, <b>retorno venoso = débito cardíaco</b>. Quem controla o DC normalmente são os <b>fatores periféricos</b> (o retorno venoso), e o coração se ajusta pela lei de Frank-Starling. Como DC = PAM / RPT, quando a RPT cai (exercício, anemia, fístula AV, hipertireoidismo, beribéri), o DC sobe.</p>
+  <ul>
+   <li><b>Curva de retorno venoso:</b> retorno venoso = (Pmes − PAD) ÷ resistência ao retorno venoso. <b>Pressão média de enchimento sistêmico (Pmes) ≈ 7 mmHg</b>; quando PAD chega a 7, o retorno é zero. PAD muito negativa: platô (veias colapsam).</li>
+   <li>Pmes sobe com ↑ volume, ↑ tônus simpático, contração muscular.</li>
+   <li>O ponto de equilíbrio é o cruzamento das curvas de DC e de retorno venoso (≈ 5 L/min com PAD ≈ 0).</li>
+   <li>Coração normal pode chegar a ≈ 13 L/min sem estímulo (platô); “hipereficaz” (simpático + hipertrofia) até ≈ 25 L/min.</li>
+   <li><b>Medida:</b> <b>princípio de Fick</b> e diluição de indicador.</li>
+  </ul>
+ </div><div class="side">
+  <div class="fx">DC = VS × FC</div>
+  <div class="fx">FE = VS / VDF</div>
+  <div class="fx">IC = DC / SC</div>
+  <div class="fx">Fick: DC = VO₂ / (CaO₂ − CvO₂) = 250 / (200 − 160 mL/L) = 5 L/min</div>
+  <div class="fx">RV = (Pmes − PAD) / RRV</div>
+  <div class="trap"><strong>Cai na prova</strong>Calcular: VDF 120, VSF 50, FC 70 → VS 70 mL, FE 58%, DC 4,9 L/min. Com SC 1,7 m² → IC ≈ 2,9 L/min/m².</div>
+  <div class="trap"><strong>Pegadinha</strong>Na contração e no relaxamento isovolumétricos <b>as quatro valvas estão fechadas</b>.</div>
+ </div></div></article>
+
+ <article class="obj" id="o2-3"><header><h3>Valvas cardíacas e sua relação com o ciclo<small>Cap. 9</small></h3><label class="chk"><input type="checkbox" data-k="o2-3">Revisado</label></header>
+ <div class="body"><div>
+  <p>As valvas abrem e fecham <b>passivamente</b>, por diferença de pressão. Impedem o refluxo.</p>
+  <ul>
+   <li><b>Valvas AV (tricúspide e mitral):</b> finas e delicadas; fecham quando a pressão ventricular passa a atrial (início da sístole) e abrem quando a ventricular cai abaixo da atrial (fim do relaxamento isovolumétrico). Os <b>músculos papilares</b> contraem junto com o ventrículo e puxam as <b>cordas tendíneas</b>: <b>não ajudam a fechar</b>, impedem que as cúspides façam prolapso para o átrio. Ruptura de corda ou papilar (ex.: IAM) → insuficiência mitral grave.</li>
+   <li><b>Valvas semilunares (aórtica e pulmonar):</b> pressões altas no fim da sístole fazem-nas <b>fechar com um estalo</b>; abertura menor → ejeção em alta velocidade; sem cordas; mais sujeitas a abrasão. Abrem quando a pressão ventricular supera a arterial (VE ≈ 80 mmHg; VD ≈ 8 mmHg).</li>
+  </ul>
+  <p><b>Bulhas:</b> <b>B1</b> = fechamento das AV (início da sístole, som mais grave e longo). <b>B2</b> = fechamento das semilunares (fim da sístole, mais seco e curto). B3 = enchimento rápido (normal em jovens). B4 = contração atrial contra ventrículo rígido.</p>
+  <p><b>Lesões:</b> <b>estenose</b> (não abre direito) e <b>insuficiência/regurgitação</b> (não fecha direito). Estenose aórtica → ↑ pós-carga, hipertrofia do VE; insuficiência aórtica → sopro diastólico, PP alta; estenose mitral → ↑ pressão no AE e congestão pulmonar.</p>
+ </div><div class="side">
+  <div class="scroll"><table>
+   <thead><tr><th>Momento</th><th>AV</th><th>Semilunar</th></tr></thead>
+   <tbody>
+    <tr><td>Enchimento</td><td>Aberta</td><td>Fechada</td></tr>
+    <tr><td>Contração isovol.</td><td>Fechada</td><td>Fechada</td></tr>
+    <tr><td>Ejeção</td><td>Fechada</td><td>Aberta</td></tr>
+    <tr><td>Relax. isovol.</td><td>Fechada</td><td>Fechada</td></tr>
+   </tbody></table></div>
+  <div class="trap"><strong>Cai na prova</strong>B1 marca o início da sístole (fecha AV); B2 o fim da sístole (fecha semilunares).</div>
+ </div></div></article>
+
+ <article class="obj" id="o2-4"><header><h3>Sistema de condução: geração e propagação do impulso<small>Cap. 10</small></h3><label class="chk"><input type="checkbox" data-k="o2-4">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Componentes em ordem:</b> <b>nó sinusal (SA)</b> → vias internodais (anterior, média, posterior; e feixe de Bachmann para o AE) → <b>nó atrioventricular (AV)</b> → <b>feixe de His</b> (feixe AV penetrante) → <b>ramos direito e esquerdo</b> → <b>fibras de Purkinje</b> → miocárdio ventricular.</p>
+  <p><b>Nó SA</b> (parede posterolateral superior do AD, junto à VCS) é o marca-passo normal: seu potencial de repouso é só ≈ −55 a −60 mV, porque a membrana é muito permeável ao Na⁺ (canais de vazamento, corrente “funny”). O Na⁺ entra lentamente (despolarização diastólica lenta, fase 4) até o limiar (≈ −40 mV), quando abrem os canais de <b>Ca²⁺ tipo L</b> e dispara o PA. Depois abrem canais de K⁺ → repolarização e leve hiperpolarização, e o ciclo recomeça. Por que não fica inativado? Os canais rápidos de Na⁺ já estão inativados nesse potencial, então o PA nodal é mais lento.</p>
+  <p><b>Nó AV:</b> <b>retardo</b> de ≈ 0,09 s no nó + 0,04 s no feixe penetrante (≈ 0,13 s; total do SA aos ventrículos ≈ 0,16 s). Permite que os átrios esvaziem antes da sístole ventricular. Causa: poucas junções gap, fibras pequenas, potencial de repouso menos negativo. A condução AV é <b>unidirecional</b>.</p>
+  <p><b>Purkinje:</b> fibras grandes, velocidade 1,5–4 m/s (≈ 6× o músculo ventricular), muitas junções gap. Todo o ventrículo é ativado quase ao mesmo tempo (≈ 0,06 s após o His), do endocárdio para o epicárdio. Músculo ventricular conduz só 0,3–0,5 m/s.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 340" role="img" aria-label="Sistema de condução do coração e potenciais de ação do nó sinusal e do músculo ventricular">
+   <path d="M100 80 C100 40 180 30 210 60 C240 30 320 40 320 90 C320 170 260 250 210 310 C160 250 100 170 100 80 Z" class="fp bx"/>
+   <line x1="110" y1="125" x2="310" y2="125" class="lm ld"/>
+   <line x1="210" y1="130" x2="210" y2="290" class="lm"/>
+   <g class="lr ld" stroke-width="2"><path d="M135 70 C150 100 180 120 203 138"/><path d="M135 70 C140 110 170 130 203 140"/><path d="M144 68 C190 55 240 60 275 78"/></g>
+   <circle cx="135" cy="70" r="9" class="fr"/><circle cx="205" cy="140" r="8" class="fr"/>
+   <line x1="210" y1="148" x2="210" y2="175" class="lk"/>
+   <path d="M207 175 C190 210 170 240 160 265" class="lk" stroke-width="3"/><path d="M213 175 C230 210 250 240 262 262" class="lk" stroke-width="3"/>
+   <g class="la" stroke-width="2"><path d="M160 265 C170 285 190 300 205 305"/><path d="M160 265 C152 235 146 200 140 168"/><path d="M262 262 C250 285 230 300 215 305"/><path d="M262 262 C268 235 274 200 280 168"/></g>
+   <g class="t sm b"><text x="135" y="36" text-anchor="middle">Nó SA</text><text x="222" y="146">Nó AV</text><text x="222" y="170">Feixe de His</text><text x="168" y="218" text-anchor="end">Ramo D</text><text x="258" y="218">Ramo E</text><text x="210" y="332" text-anchor="middle">Fibras de Purkinje</text></g>
+   <text x="300" y="112" class="t sm cm" text-anchor="end">átrios</text>
+   <line x1="345" y1="10" x2="345" y2="330" class="gr"/>
+   <text x="360" y="22" class="t b">Nó SA (marca-passo)</text>
+   <line x1="360" y1="90" x2="630" y2="90" class="lm ld"/><text x="360" y="84" class="t sm cm">limiar −40</text>
+   <path d="M400 110 L440 96 C445 60 450 42 455 40 C468 45 480 90 488 110 L548 96 C553 60 558 42 563 40 C576 45 588 90 596 110 L630 104" class="lr"/>
+   <text x="400" y="132" class="t sm">fase 4 sobe sozinha (Na⁺)</text><text x="464" y="42" class="t sm">Ca²⁺</text>
+   <text x="360" y="166" class="t b">Músculo ventricular</text>
+   <path d="M360 302 L400 302 L404 180 L412 196 C440 198 480 200 500 215 C515 240 525 290 540 302 L630 302" class="ln" stroke-width="2.5"/>
+   <g class="t sm"><text x="392" y="240" text-anchor="end">0 Na⁺</text><text x="450" y="190">2 platô Ca²⁺</text><text x="536" y="258">3 K⁺</text><text x="630" y="294" text-anchor="end">4 repouso −90</text></g>
+  </svg></div><figcaption>O impulso nasce no nó SA, atrasa ≈ 0,13 s no nó AV e desce rápido por His, ramos e Purkinje. À direita: o nó SA não tem repouso estável (fase 4 sobe sozinha); o músculo ventricular tem platô de Ca²⁺.</figcaption></figure>
+
+  <div class="scroll"><table>
+   <thead><tr><th>Marca-passo</th><th class="n">Frequência intrínseca</th></tr></thead>
+   <tbody><tr><td>Nó SA</td><td class="n">70–80/min</td></tr><tr><td>Nó AV</td><td class="n">40–60/min</td></tr><tr><td>Purkinje</td><td class="n">15–40/min</td></tr></tbody></table></div>
+  <p style="margin-top:12px">O nó SA comanda porque descarrega mais rápido e despolariza os outros antes que eles atinjam o limiar. <b>Marca-passo ectópico</b> surge quando outra parte passa a descarregar mais rápido. No <b>bloqueio AV total</b>, os ventrículos param por 5–30 s até o Purkinje assumir (“escape ventricular”): <b>síndrome de Stokes-Adams</b> (desmaio).</p>
+  <p><b>Autônomo no sistema de condução:</b> <b>vago (ACh)</b> ↑ permeabilidade ao K⁺ → hiperpolariza o SA e o AV (−65 a −75 mV) → ↓ FC e retarda a condução AV. <b>Simpático (noradrenalina, β1)</b> ↑ permeabilidade a Na⁺ e Ca²⁺ → fase 4 mais íngreme → ↑ FC, ↑ condução e ↑ força.</p>
+ </div><div class="side">
+  <div class="fx">SA → internodais → AV (atraso) → His → ramos → Purkinje</div>
+  <div class="trap"><strong>Cai na prova</strong>Por que o nó SA é o marca-passo? Maior frequência de descarga intrínseca pelo vazamento de Na⁺. Por que o atraso no AV? Para o enchimento ventricular pela sístole atrial.</div>
+  <div class="trap"><strong>Pegadinha</strong>O PA do nó SA depende de Ca²⁺ (lento), não dos canais rápidos de Na⁺ do miocárdio.</div>
+ </div></div></article>
+
+ <article class="obj" id="o2-5"><header><h3>Regulação intrínseca e extrínseca do bombeamento<small>Caps 9 e 10</small></h3><label class="chk"><input type="checkbox" data-k="o2-5">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Intrínseca: mecanismo de Frank-Starling.</b> Quanto mais o músculo é distendido no enchimento (↑ VDF, ↑ pré-carga), maior a força de contração e mais sangue ejetado: “o coração bombeia o que recebe”. Base: sobreposição ótima de actina e miosina. Além disso, distender a parede do AD aumenta a FC em 10–20% (efeito direto no nó SA + reflexo de Bainbridge). Com pós-carga até ≈ 160 mmHg, o DC quase não cai.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 262" role="img" aria-label="Curvas de Frank-Starling: simpático desloca para cima, insuficiência cardíaca para baixo">
+   <line x1="70" y1="20" x2="70" y2="220" class="ln"/><line x1="70" y1="220" x2="610" y2="220" class="ln"/>
+   <path d="M80 210 C150 80 250 35 600 28" class="lr"/>
+   <path d="M80 220 C160 120 260 70 600 60" class="ln" stroke-width="3"/>
+   <path d="M80 222 C200 170 320 150 600 145" class="lb"/>
+   <text x="600" y="18" class="t b cr" text-anchor="end">Simpático (hipereficaz)</text>
+   <text x="600" y="82" class="t b" text-anchor="end">Normal</text>
+   <text x="600" y="168" class="t b cb" text-anchor="end">IC (hipoeficaz)</text>
+   <line x1="210" y1="140" x2="300" y2="140" class="la" marker-end="url(#ma)"/>
+   <text x="310" y="136" class="t sm ca b">↑ pré-carga → ↑ VS</text>
+   <text x="340" y="250" class="t sm cm" text-anchor="middle">Pré-carga (VDF, pressão atrial)</text>
+   <text transform="translate(28 120) rotate(-90)" class="t sm cm" text-anchor="middle">Volume sistólico / DC</text>
+  </svg></div><figcaption>Andar sobre a curva = Frank-Starling (mais enchimento, mais força). Mudar de curva = contratilidade (simpático para cima; IC, vago, hipóxia para baixo).</figcaption></figure>
+
+  <p><b>Extrínseca: sistema nervoso autônomo.</b></p>
+  <ul>
+   <li><b>Simpático:</b> ↑ FC (até 180–200, raramente 250 em jovens), ↑ força de contração (até 2×), ↑ volume e pressão de ejeção; pode aumentar o DC em 2–3×. Tônus simpático basal: sem ele, o bombeamento cai ≈ 30%.</li>
+   <li><b>Parassimpático (vago, principalmente aos átrios):</b> estímulo forte pode parar o coração por alguns segundos (escape ventricular depois), FC 20–40; reduz a força em 20–30% (pouco efeito no ventrículo). Pode reduzir o bombeamento em ≥ 50%.</li>
+  </ul>
+  <p><b>Íons e temperatura:</b></p>
+  <ul>
+   <li><b>↑ K⁺</b> extracelular: coração dilatado e flácido, ↓ FC, bloqueio de condução (K⁺ 8–12 mEq/L pode matar).</li>
+   <li><b>↑ Ca²⁺:</b> contração espástica; <b>↓ Ca²⁺:</b> flacidez.</li>
+   <li><b>Febre:</b> ↑ FC (até ≈ 2×); hipotermia ↓ FC.</li>
+  </ul>
+  <p><b>Curvas de função cardíaca:</b> simpático e coração hipertrofiado deslocam a curva para cima (hipereficaz); vago, IAM, valvopatias, miocardite e hipóxia deslocam para baixo (hipoeficaz).</p>
+ </div><div class="side">
+  <div class="scroll"><table>
+   <thead><tr><th>Estímulo</th><th>FC</th><th>Força</th></tr></thead>
+   <tbody>
+    <tr><td>Simpático</td><td>↑↑</td><td>↑↑</td></tr>
+    <tr><td>Vago</td><td>↓↓</td><td>↓ (leve)</td></tr>
+    <tr><td>↑ VDF (Starling)</td><td>↑ leve</td><td>↑↑</td></tr>
+    <tr><td>↑ K⁺</td><td>↓</td><td>↓</td></tr>
+    <tr><td>↑ Ca²⁺</td><td>—</td><td>↑ (espástico)</td></tr>
+   </tbody></table></div>
+  <div class="trap"><strong>Cai na prova</strong>Intrínseca = Frank-Starling (heterométrica, depende do volume). Extrínseca = autonômico, hormônios, íons.</div>
+ </div></div></article>
+
+ <div class="quiz"><h3>Autoteste do Problema 2</h3>
+  <details class="q"><summary>Qual fase do ciclo tem todas as valvas fechadas e o volume constante, com pressão subindo?</summary><div>Contração isovolumétrica (logo após B1).</div></details>
+  <details class="q"><summary>Por que o átrio é chamado de “bomba de escorva”?</summary><div>≈ 80% do sangue passa direto do átrio ao ventrículo; a contração atrial acrescenta só ≈ 20%. Faz falta só em esforço ou com ventrículo rígido.</div></details>
+  <details class="q"><summary>Um paciente tem VDF 150 mL e FE 40%. Qual o VS?</summary><div>VS = 0,40 × 150 = 60 mL; VSF = 90 mL.</div></details>
+  <details class="q"><summary>O que acontece com o retorno venoso se a pressão do átrio direito subir até 7 mmHg?</summary><div>Ele cai a zero, porque iguala a pressão média de enchimento sistêmico; não há gradiente para o sangue voltar.</div></details>
+  <details class="q"><summary>Como a acetilcolina diminui a FC no nó SA?</summary><div>Aumenta a permeabilidade ao K⁺, hiperpolarizando a membrana: leva mais tempo para a despolarização lenta atingir o limiar.</div></details>
+  <details class="q"><summary>Pré-carga × pós-carga, com um exemplo de aumento de cada.</summary><div>Pré-carga = tensão/volume no fim da diástole (↑ com transfusão, ↑ retorno venoso). Pós-carga = pressão contra a qual ejeta (↑ com hipertensão, estenose aórtica).</div></details>
+ </div>
+</div></section>
+
+<!-- ===================== PROBLEMA 3 ===================== -->
+<section class="band prob" id="p3"><div class="wrap">
+ <div class="ph"><i class="num">3</i><h2>Rins: anatomia, néfron, filtração, túbulos e osmolaridade</h2></div>
+ <p class="sub">Livro de Anatomia + Guyton caps 26 a 29. Fórmula-mãe: Excreção = Filtração − Reabsorção + Secreção.</p>
+
+ <article class="obj" id="o3-1"><header><h3>Anatomia dos rins e vias urinárias; organização do néfron<small>Anatomia + cap. 26</small></h3><label class="chk"><input type="checkbox" data-k="o3-1">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Rins:</b> retroperitoneais, de T12 a L3; o <b>direito é mais baixo</b> (por causa do fígado). ≈ 150 g, ≈ 11 × 6 × 3 cm. Envoltórios de dentro para fora: cápsula fibrosa → gordura perirrenal → fáscia renal (de Gerota) → gordura pararrenal.</p>
+  <p><b>Hilo</b> (de anterior para posterior): <b>veia renal, artéria renal, pelve</b> (V-A-P). Interior: <b>córtex</b> e <b>medula</b> com 8–18 <b>pirâmides</b>; colunas renais entre elas; ápice da pirâmide (papila) → <b>cálices menores</b> → <b>cálices maiores</b> → <b>pelve renal</b> → ureter.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 345" role="img" aria-label="Corte do rim com córtex, pirâmides, cálices e pelve; hilo com artéria e veia renais; ureter até a bexiga">
+   <g transform="translate(60 0)">
+    <path d="M150 20 C70 20 40 100 40 170 C40 240 70 320 150 320 C210 320 240 290 245 250 C225 235 220 200 220 170 C220 140 225 105 245 90 C240 50 210 20 150 20 Z" class="fp" stroke="#c8283f" stroke-width="2"/>
+    <g class="fd"><polygon points="88,58 132,40 185,95"/><polygon points="64,105 72,150 172,132"/><polygon points="60,160 60,205 175,182"/><polygon points="70,215 80,262 172,226"/><polygon points="108,286 150,302 182,250"/></g>
+    <path d="M188 130 C200 125 210 140 225 150 L262 165 L262 182 L225 195 C210 205 200 222 188 225 C196 200 196 160 188 130 Z" class="fy bx"/>
+    <g stroke="#b9a27a" stroke-width="6" stroke-linecap="round" fill="none"><path d="M190 96 L205 138"/><path d="M178 132 L198 148"/><path d="M180 182 L198 178"/><path d="M178 226 L198 208"/><path d="M186 250 L202 214"/></g>
+    <g class="fy bx"><ellipse cx="192" cy="96" rx="7" ry="9"/><ellipse cx="179" cy="132" rx="7" ry="9"/><ellipse cx="181" cy="182" rx="7" ry="9"/><ellipse cx="179" cy="226" rx="7" ry="9"/><ellipse cx="187" cy="250" rx="7" ry="9"/></g>
+   </g>
+   <line x1="300" y1="128" x2="420" y2="128" class="lb" stroke-width="6"/><line x1="300" y1="150" x2="420" y2="150" class="lr" stroke-width="6"/>
+   <text x="426" y="133" class="t sm b cb">Veia renal</text><text x="426" y="155" class="t sm b cr">Artéria renal</text>
+   <text x="300" y="112" class="t b" text-anchor="middle">Hilo</text>
+   <path d="M322 174 C390 180 390 270 478 292" fill="none" stroke="#d2a640" stroke-width="7" stroke-linecap="round"/>
+   <text x="402" y="262" class="t sm b" text-anchor="end">Ureter</text>
+   <ellipse cx="545" cy="300" rx="75" ry="34" class="fy bx"/><polygon points="515,292 575,292 545,326" class="fd"/>
+   <text x="545" y="256" class="t sm b" text-anchor="middle">Bexiga (trígono)</text>
+   <text x="8" y="64" class="t sm b">Córtex</text><line x1="58" y1="60" x2="128" y2="60" class="lm"/>
+   <text x="8" y="178" class="t sm b">Pirâmide</text><text x="8" y="195" class="t sm cm">(medula)</text><line x1="72" y1="182" x2="140" y2="182" class="lm"/>
+   <text x="200" y="338" class="t sm" text-anchor="middle">papila → cálice menor → cálice maior → pelve → ureter</text>
+  </svg></div><figcaption>Corte coronal do rim. No hilo (borda medial côncava) passam veia, artéria e pelve/ureter. A urina desce da papila pelos cálices até a pelve, o ureter e a bexiga.</figcaption></figure>
+
+  <p><b>Vascularização:</b> a. renal → segmentares → interlobares → arqueadas → interlobulares (radiais corticais) → <b>arteríola aferente</b> → glomérulo → <b>arteríola eferente</b> → capilares peritubulares (ou <b>vasa recta</b> nos justamedulares) → veias. São <b>duas redes capilares em série</b>: glomerular (pressão alta, filtra) e peritubular (pressão baixa, reabsorve). Fluxo sanguíneo renal ≈ 1100 mL/min (≈ 22% do DC).</p>
+  <p><b>Ureter:</b> 25–30 cm, peristaltismo; 3 estreitamentos (onde cálculos param): junção ureteropélvica, cruzamento dos vasos ilíacos e junção ureterovesical (entrada oblíqua na bexiga, que funciona como válvula).</p>
+  <p><b>Bexiga:</b> músculo <b>detrusor</b>; <b>trígono</b> (2 óstios ureterais + óstio uretral interno). Esfíncter interno (liso, involuntário) e <b>externo</b> (estriado, voluntário, nervo pudendo). Micção: reflexo medular; nervos <b>pélvicos</b> (parassimpático, S2–S4) contraem o detrusor. <b>Uretra:</b> masculina ≈ 20 cm (prostática, membranosa, esponjosa); feminina ≈ 4 cm (mais infecções).</p>
+  <h3>O néfron: unidade funcional</h3>
+  <p>≈ 1 milhão por rim; não regeneram (após os 40 anos perde-se ≈ 10% a cada 10 anos). Partes em ordem:</p>
+  <ul>
+   <li><b>Corpúsculo renal:</b> glomérulo (capilares) + cápsula de Bowman.</li>
+   <li><b>Túbulo contorcido proximal</b> (córtex).</li>
+   <li><b>Alça de Henle:</b> ramo descendente fino, ascendente fino, <b>ascendente espesso</b> (medula).</li>
+   <li><b>Mácula densa</b> (final do ascendente espesso, encostada nas arteríolas).</li>
+   <li><b>Túbulo distal</b> → túbulo conector → <b>ducto coletor cortical</b> → <b>ducto coletor medular</b> → papila. ≈ 8–10 néfrons por ducto coletor.</li>
+  </ul>
+  <p><b>Néfrons corticais</b> (70–80%): alças curtas, capilares peritubulares. <b>Justamedulares</b> (20–30%): glomérulos perto da medula, alças longas e <b>vasa recta</b>; são essenciais para <b>concentrar a urina</b>.</p>
+  <p><b>Aparelho justaglomerular:</b> mácula densa + células justaglomerulares (granulares, na aferente, secretam <b>renina</b>) + células mesangiais extraglomerulares.</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Duas redes capilares em série, separadas pela arteríola eferente. Justamedulares = vasa recta = concentração.</div>
+  <div class="trap"><strong>Funções do rim (lista do Guyton)</strong>Excretar produtos (ureia, creatinina, ácido úrico, bilirrubina, fármacos); equilíbrio de água e eletrólitos; osmolaridade; pressão arterial (renina, excreção de Na); ácido-base; <b>eritropoetina</b>; vitamina D ativa (1,25-di-hidroxi); gliconeogênese.</div>
+ </div></div></article>
+
+ <article class="obj" id="o3-2"><header><h3>Formação da urina: filtração, reabsorção e secreção<small>Caps 26 e 27</small></h3><label class="chk"><input type="checkbox" data-k="o3-2">Revisado</label></header>
+ <div class="body"><div>
+  <p>Os 3 processos (mais a excreção como resultado):</p>
+  <ul>
+   <li><b>Filtração glomerular:</b> plasma praticamente sem proteínas passa para a cápsula de Bowman (≈ 180 L/dia).</li>
+   <li><b>Reabsorção tubular:</b> do túbulo de volta ao sangue (≈ 99% da água filtrada; urina final ≈ 1,5 L/dia).</li>
+   <li><b>Secreção tubular:</b> do sangue (capilares peritubulares) para o túbulo (H⁺, K⁺, ácidos e bases orgânicos, fármacos).</li>
+  </ul>
+  <p><b>Os 4 padrões do Guyton:</b></p>
+  <div class="scroll"><table>
+   <thead><tr><th>Padrão</th><th>Exemplo</th></tr></thead>
+   <tbody>
+    <tr><td>Filtrado, não reabsorvido nem secretado → excreção = filtração</td><td>Creatinina, inulina</td></tr>
+    <tr><td>Filtrado e parcialmente reabsorvido</td><td>Na⁺, Cl⁻, HCO₃⁻, ureia (≈ 50%)</td></tr>
+    <tr><td>Filtrado e totalmente reabsorvido</td><td>Glicose, aminoácidos</td></tr>
+    <tr><td>Filtrado e secretado</td><td>Ácidos e bases orgânicos, PAH, penicilina</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px"><b>Por que filtrar tanto para reabsorver quase tudo?</b> Permite eliminar rapidamente produtos que dependem da filtração e “processar” todo o plasma (≈ 3 L) ≈ 60 vezes por dia.</p>
+  <p><b>Carga filtrada</b> = TFG × concentração plasmática. Ex.: glicose 125 mL/min × 1 mg/mL = 125 mg/min.</p>
+  <p><b>Depuração (clearance)</b> = volume de plasma totalmente limpo de uma substância por minuto. Inulina mede a TFG; creatinina a estima (é um pouco secretada); <b>PAH</b> mede o fluxo plasmático renal efetivo (≈ 90% extraído; ≈ 585–650 mL/min).</p>
+ </div><div class="side">
+  <div class="fx">Excreção = Filtração − Reabsorção + Secreção</div>
+  <div class="fx">Carga filtrada = TFG × Px</div>
+  <div class="fx">Clearance = (Ux × V) / Px</div>
+  <div class="fx">Fração de filtração = TFG / FPR ≈ 125/650 ≈ 0,2</div>
+  <div class="trap"><strong>Cai na prova</strong>Clearance &lt; TFG → substância reabsorvida. Clearance &gt; TFG → secretada. Igual à TFG → só filtrada (inulina).</div>
+ </div></div></article>
+
+ <article class="obj" id="o3-3"><header><h3>Dinâmica da filtração glomerular e sua regulação<small>Cap. 26</small></h3><label class="chk"><input type="checkbox" data-k="o3-3">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Membrana de filtração (3 camadas):</b> <b>endotélio fenestrado</b> (fenestras 70–100 nm, carga negativa) → <b>membrana basal</b> (colágeno e proteoglicanos negativos) → <b>podócitos</b> com <b>fendas de filtração</b>. A filtrabilidade cai com o <b>tamanho</b> e com a <b>carga negativa</b>: a albumina (≈ 6 nm, negativa) quase não passa. Perda das cargas negativas (doença de lesão mínima) → albuminúria.</p>
+  <p><b>TFG normal ≈ 125 mL/min = 180 L/dia</b>; ≈ 20% do fluxo plasmático renal.</p>
+  <h3>Pressões envolvidas</h3>
+  <div class="bars" aria-label="Pressões da filtração glomerular">
+   <div class="bar"><span>Pressão hidrostática glomerular (PG)</span><i style="width:100%;background:var(--red)"></i><b>60</b></div>
+   <div class="bar"><span>Pressão na cápsula de Bowman (PB)</span><i style="width:30%;background:var(--blue)"></i><b>−18</b></div>
+   <div class="bar"><span>Oncótica glomerular (πG)</span><i style="width:53%;background:var(--blue)"></i><b>−32</b></div>
+   <div class="bar"><span>Oncótica na Bowman (πB)</span><i style="width:1%;background:var(--red)"></i><b>0</b></div>
+   <div class="bar"><span>Pressão efetiva de filtração</span><i style="width:17%;background:var(--ambk)"></i><b>+10</b></div>
+  </div>
+  <p class="cap">mmHg. πG sobe de ≈ 28 para ≈ 36 ao longo do capilar porque o plasma vai ficando concentrado em proteínas (média ≈ 32).</p>
+  <p><b>Coeficiente de filtração (Kf)</b> = condutância hidráulica × área ≈ 12,5 mL/min/mmHg, ≈ 400× maior que em outros capilares. Diabetes e hipertensão crônica ↓ Kf (espessamento da membrana, perda de capilares).</p>
+  <h3>Determinantes da TFG</h3>
+  <ul>
+   <li>↑ <b>PB</b> (obstrução urinária, cálculo, hiperplasia de próstata) → ↓ TFG (hidronefrose).</li>
+   <li>↑ <b>πG</b>: ↑ proteínas plasmáticas ou ↑ fração de filtração (↓ fluxo renal) → ↓ TFG.</li>
+   <li><b>PG</b> depende de: pressão arterial, resistência <b>aferente</b> e resistência <b>eferente</b>.</li>
+   <li><b>Constrição da aferente</b> → ↓ PG → <b>↓ TFG</b> e ↓ fluxo renal. Dilatação da aferente → ↑ TFG.</li>
+   <li><b>Constrição da eferente</b> → ↑ PG: moderada <b>↑ TFG</b> levemente; intensa → <b>↓ TFG</b> (efeito bifásico, porque o fluxo cai, a πG sobe muito).</li>
+  </ul>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 200" role="img" aria-label="Efeito de contrair a arteríola aferente ou a eferente sobre a pressão glomerular e a TFG">
+   <g class="t b" text-anchor="middle"><text x="110" y="26">Normal</text><text x="320" y="26">Contrai a aferente</text><text x="530" y="26">Contrai a eferente</text></g>
+   <g class="fr"><rect x="10" y="70" width="70" height="24" rx="6"/><rect x="140" y="74" width="70" height="16" rx="5"/>
+   <rect x="220" y="78" width="70" height="8" rx="4"/><rect x="350" y="74" width="70" height="16" rx="5"/>
+   <rect x="430" y="70" width="70" height="24" rx="6"/><rect x="560" y="79" width="70" height="6" rx="3"/></g>
+   <g class="fp bx"><circle cx="110" cy="82" r="30"/><circle cx="320" cy="82" r="24"/><circle cx="530" cy="82" r="36"/></g>
+   <g class="t sm cm"><text x="10" y="112">aferente</text><text x="210" y="112" text-anchor="end">eferente</text></g>
+   <g class="t sm" text-anchor="middle">
+    <text x="110" y="140" class="b">PG 60 · TFG 125</text>
+    <text x="320" y="140" class="b cb">↓ PG · ↓ TFG · ↓ fluxo</text><text x="320" y="160">ex.: simpático forte,</text><text x="320" y="178">AINE (sem prostaglandinas)</text>
+    <text x="530" y="140" class="b cr">↑ PG · ↑ TFG (leve)</text><text x="530" y="160">↓ fluxo; se intensa, ↓ TFG</text><text x="530" y="178">ex.: angiotensina II</text>
+   </g>
+  </svg></div><figcaption>A pressão glomerular fica “entre duas torneiras”: fechar a de entrada (aferente) baixa a PG; fechar a de saída (eferente) represa o sangue e sobe a PG.</figcaption></figure>
+<p><b>Fluxo sanguíneo renal:</b> FSR = (Paorta − Pveia renal) ÷ resistência vascular renal total. Rim consome muito O₂ (para reabsorver Na⁺), mas o fluxo é muito maior que a necessidade metabólica. Medula recebe só 1–2% do FSR (lento, preserva o gradiente).</p>
+  <h3>Controle fisiológico</h3>
+  <ul>
+   <li><b>Simpático</b> forte (hemorragia, isquemia cerebral) contrai arteríolas → ↓ FSR e ↓ TFG.</li>
+   <li><b>Noradrenalina, adrenalina, endotelina</b> → contraem → ↓ TFG.</li>
+   <li><b>Angiotensina II</b> contrai sobretudo a <b>eferente</b> → mantém a TFG quando a pressão cai. (IECA/BRA em estenose bilateral de artéria renal → queda de TFG.)</li>
+   <li><b>NO, prostaglandinas e bradicinina</b> → dilatam → ↑ FSR e TFG. AINE em paciente hipovolêmico pode derrubar a TFG.</li>
+  </ul>
+  <h3>Autorregulação</h3>
+  <p>TFG e FSR ficam quase constantes com PA entre <b>≈ 75 e 160 mmHg</b>. Mecanismos:</p>
+  <ul>
+   <li><b>Feedback tubuloglomerular:</b> ↓ TFG → fluxo lento na alça → mais NaCl reabsorvido → <b>↓ NaCl na mácula densa</b> → (1) <b>dilatação da aferente</b> e (2) <b>liberação de renina</b> → angiotensina II → constrição da eferente. Ambos restauram a TFG.</li>
+   <li><b>Miogênico:</b> estiramento da aferente com ↑ PA → contração (impede excesso de filtração).</li>
+  </ul>
+  <p>Outros: dieta rica em proteína e hiperglicemia ↑ TFG (↑ reabsorção de aminoácidos/glicose junto com Na⁺ no proximal → menos NaCl na mácula densa → dilata a aferente). Glicocorticoides ↑ TFG.</p>
+ </div><div class="side">
+  <div class="fx">TFG = Kf × (PG − PB − πG + πB)</div>
+  <div class="fx">125 = 12,5 × (60 − 18 − 32 + 0)</div>
+  <div class="trap"><strong>Cai na prova</strong>Explique o feedback tubuloglomerular passo a passo, com mácula densa, aferente e renina/Ang II na eferente.</div>
+  <div class="trap"><strong>Pegadinha</strong>Constrição da <b>eferente</b> aumenta a PG; da <b>aferente</b>, diminui. Ambas diminuem o fluxo sanguíneo renal.</div>
+ </div></div></article>
+
+ <article class="obj" id="o3-4"><header><h3>Reabsorção e secreção de água e eletrólitos nos segmentos do néfron<small>Cap. 27</small></h3><label class="chk"><input type="checkbox" data-k="o3-4">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Vias:</b> <b>transcelular</b> (atravessa a célula) e <b>paracelular</b> (entre as células, pelas junções). <b>Transporte ativo primário</b>: Na⁺/K⁺-ATPase basolateral (motor de tudo), H⁺-ATPase, H⁺/K⁺-ATPase, Ca²⁺-ATPase. <b>Ativo secundário</b>: cotransporte Na⁺-glicose (SGLT), Na⁺-aminoácidos; contratransporte Na⁺/H⁺. Proteínas pequenas: pinocitose no proximal. Água: <b>osmose</b> (aquaporinas), arrastando solutos (arrasto de solvente).</p>
+  <p><b>Transporte máximo (Tm):</b> glicose Tm ≈ 375 mg/min; o <b>limiar renal</b> ≈ 200 mg/dL (carga ≈ 250 mg/min) é onde começa a glicosúria (alguns néfrons saturam antes, “splay”). Diabetes mal controlado → glicosúria.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 402" role="img" aria-label="Néfron com o que cada segmento reabsorve, transportadores, diuréticos e osmolaridade">
+   <rect x="0" y="0" width="640" height="150" class="fs"/><rect x="0" y="150" width="640" height="252" class="fy"/>
+   <text x="620" y="24" class="t sm cm b" text-anchor="end">Córtex</text><text x="575" y="172" class="t sm cm b" text-anchor="end">Medula</text>
+   <line x1="40" y1="30" x2="72" y2="52" class="lr" stroke-width="5"/><line x1="108" y1="52" x2="140" y2="30" class="lr" stroke-width="3"/>
+   <text x="8" y="22" class="t sm cm">aferente</text><text x="124" y="22" class="t sm cm">eferente</text>
+   <circle cx="90" cy="72" r="34" class="fw bx"/><circle cx="90" cy="72" r="23" class="fp"/>
+   <path d="M76 64 C84 54 96 90 104 70 M78 82 C88 92 96 58 104 80" class="lr" stroke-width="2"/>
+   <text x="8" y="138" class="t sm b">Corpúsculo renal</text>
+   <path d="M118 94 C150 110 140 60 175 75 C210 90 190 130 225 120 C250 112 255 135 255 150" class="ln" stroke-width="6"/>
+   <text x="190" y="46" class="t sm b">Proximal · 65% de Na⁺ e água · glicose 100%</text>
+   <path d="M255 150 L255 360 C255 385 295 385 295 360 L295 262" class="lb"/>
+   <path d="M295 262 L295 150" class="lr" stroke-width="8"/>
+   <circle cx="295" cy="146" r="6" class="fb"/>
+   <path d="M295 150 C295 110 330 105 360 100 C400 92 420 60 470 62 C520 64 560 80 590 100" class="ln" stroke-width="5"/>
+   <path d="M590 100 L590 398" fill="none" stroke="#d2a640" stroke-width="10"/>
+   <text x="340" y="138" class="t sm b">Distal · NCC · 5% · tiazídico</text>
+   <text x="303" y="172" class="t sm">100 mOsm · mácula densa</text>
+   <text x="245" y="230" class="t sm b cb" text-anchor="end">Descendente fino</text><text x="245" y="248" class="t sm" text-anchor="end">água sai (20%)</text>
+   <text x="305" y="204" class="t sm b cr">Ascendente espesso</text><text x="305" y="222" class="t sm">NKCC2 · 25% do NaCl</text><text x="305" y="240" class="t sm">sem água · furosemida</text>
+   <text x="580" y="282" class="t sm b" text-anchor="end">Coletor + distal final</text><text x="580" y="300" class="t sm" text-anchor="end">aldosterona: retém Na⁺, secreta K⁺</text><text x="580" y="318" class="t sm" text-anchor="end">ADH: água (aquaporina-2)</text>
+   <text x="248" y="168" class="t sm b" text-anchor="end">300</text><text x="250" y="396" class="t sm b" text-anchor="end">1200</text>
+   <text x="320" y="394" class="t sm cm">interstício cada vez mais concentrado ↓</text>
+  </svg></div><figcaption>Siga o líquido: sai do glomérulo, o proximal recupera a maior parte, a alça cria o gradiente da medula, o distal dilui e o coletor faz o ajuste fino com aldosterona e ADH. Números = mOsm/L.</figcaption></figure>
+
+  <div class="scroll"><table>
+   <thead><tr><th>Segmento</th><th>O que reabsorve / secreta</th><th>Transportador / alvo</th><th>Água</th></tr></thead>
+   <tbody>
+    <tr><td><b>Túbulo proximal</b></td><td>≈ <b>65%</b> de Na⁺, Cl⁻, K⁺, HCO₃⁻ e água; ≈ 100% de glicose e aminoácidos. Secreta ácidos/bases orgânicos (sais biliares, urato, oxalato, catecolaminas, penicilina, salicilatos, PAH) e H⁺</td><td>Na⁺/K⁺-ATPase, SGLT2, Na⁺/H⁺; borda em escova, muitas mitocôndrias. 1ª metade: Na⁺ com glicose, aminoácidos e HCO₃⁻; 2ª metade: Cl⁻ (paracelular)</td><td>Muito permeável; <b>isosmótico</b> (≈ 300)</td></tr>
+    <tr><td><b>Ramo descendente fino</b></td><td>Pouco soluto</td><td>Aquaporina-1</td><td>≈ <b>20%</b> da água; muito permeável</td></tr>
+    <tr><td><b>Ramo ascendente espesso</b></td><td>≈ <b>25%</b> de Na⁺, Cl⁻, K⁺; Ca²⁺, Mg²⁺, Na⁺, K⁺ paracelulares (lúmen +8 mV)</td><td><b>NKCC2</b> (1Na⁺-2Cl⁻-1K⁺) → <b>furosemida</b> (diurético de alça)</td><td><b>Impermeável</b> → “segmento diluidor” (≈ 100 mOsm/L)</td></tr>
+    <tr><td><b>Túbulo distal inicial</b></td><td>≈ 5% do NaCl; Ca²⁺ (PTH); mácula densa</td><td><b>NCC</b> (Na⁺-Cl⁻) → <b>tiazídicos</b></td><td>Impermeável (diluidor cortical)</td></tr>
+    <tr><td><b>Distal final + coletor cortical</b></td><td><b>Células principais</b>: reabsorvem Na⁺ e <b>secretam K⁺</b>. <b>Intercaladas A</b>: secretam H⁺, reabsorvem HCO₃⁻ e K⁺. <b>Intercaladas B</b>: secretam HCO₃⁻</td><td>ENaC e ROMK (aldosterona) → amilorida/triantereno; espironolactona/eplerenona bloqueiam o receptor de aldosterona</td><td>Só com <b>ADH</b> (AQP2); impermeável à ureia</td></tr>
+    <tr><td><b>Ducto coletor medular</b></td><td>&lt; 10% de Na⁺ e água; secreta H⁺</td><td>Transportadores de ureia (UT-A1/A3), ↑ por ADH</td><td>Com ADH; <b>permeável à ureia</b></td></tr>
+   </tbody></table></div>
+  <h3>Regulação da reabsorção</h3>
+  <ul>
+   <li><b>Balanço glomerulotubular:</b> se a TFG sobe, o proximal reabsorve proporcionalmente mais (fração constante).</li>
+   <li><b>Forças físicas nos capilares peritubulares:</b> pressão hidrostática ≈ 13 mmHg (para fora) e oncótica ≈ 32 (para dentro) → reabsorção efetiva ≈ 10 mmHg. ↑ PA → ↓ reabsorção; ↑ fração de filtração → ↑ πc → ↑ reabsorção.</li>
+   <li><b>Natriurese e diurese de pressão:</b> pequenos ↑ PA aumentam muito a excreção de Na⁺ e água.</li>
+   <li><b>Aldosterona</b> (córtex adrenal, zona glomerulosa; estímulos: ↑ K⁺ e ↑ Ang II): ↑ reabsorção de Na⁺ e ↑ secreção de K⁺ nas células principais.</li>
+   <li><b>Angiotensina II</b>: o mais potente retentor de Na⁺: estimula aldosterona, contrai a eferente (↓ pressão e ↑ oncótica peritubular) e estimula diretamente Na⁺/K⁺-ATPase e Na⁺/H⁺ no proximal.</li>
+   <li><b>ADH</b>: ↑ reabsorção de água (receptor V2 → AMPc → AQP2 na membrana luminal).</li>
+   <li><b>Peptídeo natriurético atrial</b> (distensão atrial): ↓ reabsorção de Na⁺ e água; inibe renina.</li>
+   <li><b>PTH</b>: ↑ reabsorção de Ca²⁺ (distal e alça), ↓ reabsorção de fosfato (proximal), ↑ Mg²⁺.</li>
+   <li><b>Simpático</b>: ↑ reabsorção de Na⁺ e ↑ renina.</li>
+  </ul>
+ </div><div class="side">
+  <div class="trap"><strong>Decorar</strong>Proximal 65% · alça 25% · distal inicial 5% · distal final e coletor ≈ 5%, mas é ali que se faz o <b>ajuste fino</b> hormonal.</div>
+  <div class="trap"><strong>Cai na prova</strong>Furosemida → NKCC2 (alça); tiazídico → NCC (distal inicial); amilorida → ENaC; espironolactona → receptor de aldosterona (poupadores de K⁺).</div>
+  <div class="trap"><strong>Pegadinha</strong>O ascendente espesso reabsorve soluto mas é <b>impermeável à água</b>: por isso dilui o líquido tubular.</div>
+ </div></div></article>
+
+ <article class="obj" id="o3-5"><header><h3>Osmolaridade e equilíbrio hidroeletrolítico: concentração, diluição e hormônios<small>Caps 28 e 29</small></h3><label class="chk"><input type="checkbox" data-k="o3-5">Revisado</label></header>
+ <div class="body"><div>
+  <p>Osmolaridade plasmática ≈ <b>300 mOsm/L</b> (Na⁺ ≈ 142 mEq/L determina a maior parte). O rim produz urina de <b>50</b> (máx. diluída) a <b>1200–1400 mOsm/L</b> (máx. concentrada).</p>
+  <h3>Urina diluída (sem ADH)</h3>
+  <p>O líquido sai do proximal isosmótico (300), fica hipotônico no ascendente espesso (≈ 100) e, sem ADH, distal e coletor continuam reabsorvendo soluto mas não água → até <b>50 mOsm/L</b>, volume até ≈ 20 L/dia.</p>
+  <h3>Urina concentrada: dois requisitos</h3>
+  <ul>
+   <li><b>ADH alto</b> (ducto coletor permeável à água).</li>
+   <li><b>Interstício medular hiperosmótico</b> (até 1200–1400 mOsm/L na papila).</li>
+  </ul>
+  <p>Como a medula fica hiperosmótica:</p>
+  <ul>
+   <li><b>Multiplicador de contracorrente</b> (alça de Henle dos justamedulares): o ascendente espesso bombeia NaCl para o interstício (NKCC2) sem levar água, criando diferença de ≈ 200 mOsm/L em cada nível; o descendente perde água por osmose; o fluxo em sentidos opostos multiplica o gradiente até a papila.</li>
+   <li><b>Recirculação da ureia:</b> com ADH, a ureia sai do coletor medular interno para o interstício (contribui ≈ 40% da osmolaridade medular, ≈ 500 mOsm/L) e parte reentra na alça.</li>
+   <li><b>Vasa recta = trocador de contracorrente:</b> forma em U e fluxo lento <b>preservam</b> o gradiente (não o criam). Vasodilatação medular “lava” o gradiente.</li>
+  </ul>
+  <p><b>Volume urinário obrigatório:</b> ≈ 600 mOsm de soluto/dia ÷ 1200 mOsm/L = <b>0,5 L/dia</b>. Por isso beber água do mar desidrata.</p>
+  <p><b>Depuração de água livre:</b> CH₂O = V − Cosm. Positiva → urina diluída (perde água livre); negativa → concentrada.</p>
+  <h3>Regulação hormonal da osmolaridade</h3>
+  <ul>
+   <li><b>Sistema osmorreceptor-ADH:</b> osmorreceptores no hipotálamo anterior (perto do OVLT) detectam ↑ osmolaridade (sensíveis a ≈ 1%) → núcleos <b>supraópticos</b> (≈ 5/6) e <b>paraventriculares</b> sintetizam ADH → liberado na <b>neuro-hipófise</b> → ↑ reabsorção de água no coletor → urina concentrada, plasma diluído.</li>
+   <li>Também liberam ADH: ↓ PA e volume (barorreceptores e receptores atriais, mas precisa de queda de ≈ 10%), náusea, nicotina, morfina. <b>Álcool inibe</b> o ADH.</li>
+   <li><b>Sede:</b> centro na parede anteroventral do 3º ventrículo (lâmina terminal, OVLT, órgão subfornical). Estímulos: ↑ osmolaridade (limiar ≈ 2 mOsm/L acima do normal), ↓ volume/PA, <b>angiotensina II</b>, boca seca. Saciedade orofaríngea antes da absorção.</li>
+   <li><b>ADH + sede</b> mantêm a osmolaridade e o Na⁺ com variação de ≈ ±1%. <b>Aldosterona e Ang II pouco mudam a concentração de Na⁺</b>, porque aumentam Na⁺ e água juntos (o que mudam é o volume). Excesso de aldosterona: “escape” por natriurese de pressão.</li>
+  </ul>
+  <p><b>Distúrbios:</b> diabetes insípido central (falta ADH) e nefrogênico (rim não responde): urina diluída abundante, sede. SIADH: excesso de ADH → hiponatremia.</p>
+  <h3>Cap. 29: K⁺, Ca²⁺ e volume</h3>
+  <ul>
+   <li><b>Potássio:</b> 98% intracelular; LEC ≈ 4,2 mEq/L. Entram nas células com <b>insulina, aldosterona, β-adrenérgicos, alcalose</b>; saem com acidose, lise celular, exercício intenso, ↑ osmolaridade. Excreção regulada pela <b>secreção nas células principais</b>: ↑ com ↑ K⁺ plasmático, aldosterona e ↑ fluxo tubular; ↓ com acidose aguda. ↑ K⁺ estimula aldosterona (feedback).</li>
+   <li><b>Cálcio:</b> 99% no osso; ≈ 50% do plasmático ionizado. PTH ↑ reabsorção (alça espessa e distal) e ↓ fosfato.</li>
+   <li><b>Volume e Na⁺:</b> controle integrado por natriurese de pressão, simpático, Ang II, aldosterona, ADH e PNA.</li>
+  </ul>
+ </div><div class="side">
+  <div class="scroll"><table>
+   <thead><tr><th>Local</th><th class="n">mOsm/L</th></tr></thead>
+   <tbody>
+    <tr><td>Proximal</td><td class="n">300</td></tr>
+    <tr><td>Ponta da alça</td><td class="n">1200</td></tr>
+    <tr><td>Saída do ascendente espesso</td><td class="n">100</td></tr>
+    <tr><td>Coletor cortical com ADH</td><td class="n">300</td></tr>
+    <tr><td>Urina final com ADH</td><td class="n">1200</td></tr>
+    <tr><td>Urina final sem ADH</td><td class="n">50</td></tr>
+   </tbody></table></div>
+  <div class="trap"><strong>Cai na prova</strong>Multiplicador (alça) <b>cria</b> o gradiente; trocador (vasa recta) <b>mantém</b>; ureia <b>reforça</b>; ADH <b>usa</b>.</div>
+  <div class="trap"><strong>Pegadinha</strong>O líquido que sai da alça é <b>hipo</b>tônico sempre, com ou sem ADH.</div>
+ </div></div></article>
+
+ <div class="quiz"><h3>Autoteste do Problema 3</h3>
+  <details class="q"><summary>Uma substância tem clearance de 600 mL/min. O que o rim faz com ela?</summary><div>Filtra e secreta (clearance muito acima da TFG de 125). Ex.: PAH, que mede o fluxo plasmático renal.</div></details>
+  <details class="q"><summary>Calcule a pressão efetiva de filtração com PG 60, PB 18, πG 32.</summary><div>60 − 18 − 32 = 10 mmHg. TFG = 12,5 × 10 = 125 mL/min.</div></details>
+  <details class="q"><summary>Paciente com cálculo obstruindo o ureter: o que acontece com a TFG daquele rim?</summary><div>Cai, porque ↑ pressão na cápsula de Bowman (PB) se opõe à filtração.</div></details>
+  <details class="q"><summary>Por que a angiotensina II protege a TFG na hipotensão?</summary><div>Contrai preferencialmente a arteríola eferente, mantendo a pressão hidrostática glomerular mesmo com fluxo menor.</div></details>
+  <details class="q"><summary>Por que a furosemida produz grande diurese e prejudica a concentração da urina?</summary><div>Bloqueia o NKCC2 do ascendente espesso (≈ 25% do NaCl) e assim desfaz o multiplicador de contracorrente: a medula perde hiperosmolaridade.</div></details>
+  <details class="q"><summary>Pessoa bebe 1 L de água rapidamente. Sequência de eventos?</summary><div>↓ osmolaridade → osmorreceptores inibem ADH e sede → coletor impermeável → urina diluída e abundante até normalizar.</div></details>
+ </div>
+</div></section>
+
+<!-- ===================== PROBLEMA 4 ===================== -->
+<section class="band prob" id="p4"><div class="wrap">
+ <div class="ph"><i class="num">4</i><h2>Ventilação pulmonar e circulação pulmonar</h2></div>
+ <p class="sub">Anatomia + Guyton caps 37 e 38. Respiração = ventilação + difusão + transporte + regulação.</p>
+
+ <article class="obj" id="o4-1"><header><h3>Anatomia do pulmão e das vias respiratórias, relacionada à função<small>Anatomia + introdução do cap. 37</small></h3><label class="chk"><input type="checkbox" data-k="o4-1">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Vias aéreas superiores</b> (aquecem, umidificam e filtram o ar): nariz e cavidade nasal (conchas, turbulência que retém partículas &gt; 6 µm), faringe (naso, oro, laringofaringe), <b>laringe</b> (cartilagens tireóidea, cricóidea, epiglote, aritenóideas; pregas vocais; protege a via aérea na deglutição e na fonação).</p>
+  <p><b>Vias inferiores:</b> <b>traqueia</b> (10–12 cm, 16–20 anéis de cartilagem em “C” abertos para trás, músculo traqueal) → <b>carina</b> (nível de T4–T5 / ângulo esternal) → <b>brônquios principais</b>. O <b>direito é mais curto, mais largo e mais vertical</b> → corpos estranhos aspirados vão mais para a direita. → brônquios lobares (3 à direita, 2 à esquerda) → segmentares (10 à direita, 8–10 à esquerda) → bronquíolos (sem cartilagem, parede com músculo liso) → <b>bronquíolos terminais</b> → bronquíolos respiratórios → ductos alveolares → sacos alveolares → alvéolos. ≈ 23 gerações.</p>
+  <ul>
+   <li><b>Zona de condução</b> (até o bronquíolo terminal): sem troca gasosa = <b>espaço morto anatômico</b> (≈ 150 mL).</li>
+   <li><b>Zona respiratória</b> (bronquíolo respiratório em diante): troca gasosa.</li>
+  </ul>
+  <p><b>Pulmões:</b> direito com <b>3 lobos</b> (fissuras oblíqua e horizontal); esquerdo com <b>2 lobos</b> (fissura oblíqua), <b>incisura cardíaca</b> e <b>língula</b>. Ápice sobe acima da clavícula; base sobre o diafragma; <b>hilo</b> com brônquio principal, artéria pulmonar e veias pulmonares.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 410" role="img" aria-label="Traqueia, carina, brônquios principais e pulmões: direito com 3 lobos, esquerdo com 2 lobos e incisura cardíaca">
+   <path d="M285 80 C240 40 160 50 120 110 C80 170 60 280 70 350 C150 370 230 360 290 340 C300 260 300 160 285 80 Z" class="fp bx"/>
+   <path d="M355 80 C400 40 480 50 520 110 C560 170 580 280 570 350 C500 365 430 360 380 345 C395 320 400 290 370 270 C355 220 350 150 355 80 Z" class="fp bx"/>
+   <path d="M68 190 L269 190 M90 335 L288 175" class="ln" stroke-width="1.5"/>
+   <path d="M565 320 C500 270 430 210 360 175" class="ln" stroke-width="1.5"/>
+   <rect x="305" y="10" width="30" height="112" rx="6" class="fs bx"/>
+   <g class="lm"><line x1="305" y1="26" x2="335" y2="26"/><line x1="305" y1="42" x2="335" y2="42"/><line x1="305" y1="58" x2="335" y2="58"/><line x1="305" y1="74" x2="335" y2="74"/><line x1="305" y1="90" x2="335" y2="90"/><line x1="305" y1="106" x2="335" y2="106"/></g>
+   <path d="M312 120 L262 190 M262 190 L200 150 M262 190 L215 238 M262 190 L250 290" class="lk"/>
+   <path d="M328 120 L400 172 M400 172 L460 128 M400 172 L450 270" class="lk"/>
+   <text x="345" y="40" class="t b">Traqueia</text>
+   <text x="298" y="132" class="t sm b" text-anchor="end">Carina</text>
+   <g class="t b" text-anchor="middle"><text x="165" y="130">Superior</text><text x="140" y="232">Médio</text><text x="190" y="322">Inferior</text><text x="480" y="160">Superior</text><text x="505" y="315">Inferior</text></g>
+   <text x="180" y="388" class="t b" text-anchor="middle">Direito: 3 lobos</text><text x="180" y="405" class="t sm cm" text-anchor="middle">brônquio mais curto, largo e vertical</text>
+   <text x="470" y="388" class="t b" text-anchor="middle">Esquerdo: 2 lobos</text><text x="470" y="405" class="t sm cm" text-anchor="middle">incisura cardíaca e língula</text>
+  </svg></div><figcaption>O brônquio principal direito desce mais reto: corpo estranho aspirado vai para a direita. Zona de condução até o bronquíolo terminal (espaço morto ≈ 150 mL); depois, zona respiratória.</figcaption></figure>
+
+  <p><b>Pleuras:</b> visceral (reveste o pulmão) e parietal (costal, diafragmática, mediastinal, cervical). Entre elas, a <b>cavidade pleural</b> com poucos mL de líquido que lubrifica e “cola” o pulmão à parede (pressão negativa). Recessos costodiafragmáticos (onde se acumula derrame).</p>
+  <p><b>Alvéolos:</b> ≈ 300 milhões. <b>Pneumócitos tipo I</b> (finos, troca gasosa) e <b>tipo II</b> (produzem <b>surfactante</b>); macrófagos alveolares.</p>
+  <p><b>Controle do calibre brônquico:</b> <b>simpático/adrenalina via β2 → broncodilatação</b>; <b>parassimpático (vago, ACh) → broncoconstrição</b> (e muco). Histamina e leucotrienos (SRS-A, liberados por mastócitos na alergia/asma) → constrição. Defesas: <b>muco + cílios</b> (escada mucociliar), reflexo da tosse e do espirro.</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Relacione estrutura e função: cartilagem mantém a via aberta; músculo liso dos bronquíolos regula resistência; alvéolo fino e enorme área favorecem difusão; pleura transmite a força da parede ao pulmão.</div>
+  <div class="trap"><strong>Pegadinha</strong>A maior resistência ao fluxo aéreo está nos <b>brônquios de médio calibre</b>, perto da traqueia, não nos bronquíolos finos (muitos em paralelo). Na doença, os bronquíolos ganham importância.</div>
+ </div></div></article>
+
+ <article class="obj" id="o4-2"><header><h3>Mecânica da ventilação: pressões, complacência e tensão superficial<small>Cap. 37</small></h3><label class="chk"><input type="checkbox" data-k="o4-2">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Músculos:</b></p>
+  <ul>
+   <li><b>Inspiração</b> (sempre ativa): <b>diafragma</b> (principal na respiração tranquila; aumenta o diâmetro vertical), intercostais externos, e na forçada esternocleidomastoideos, serráteis anteriores e escalenos (elevam as costelas, ↑ diâmetro anteroposterior ≈ 20%).</li>
+   <li><b>Expiração tranquila: passiva</b> (retração elástica do pulmão e da parede). <b>Forçada</b>: músculos abdominais (reto abdominal) e intercostais internos.</li>
+  </ul>
+  <h3>As três pressões</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>Pressão</th><th>Definição</th><th class="n">Valores</th></tr></thead>
+   <tbody>
+    <tr><td><b>Pleural</b></td><td>No líquido entre as pleuras; sempre levemente negativa (sucção)</td><td class="n">−5 cmH₂O no início → −7,5 no fim da inspiração</td></tr>
+    <tr><td><b>Alveolar</b></td><td>Dentro dos alvéolos; com glote aberta e sem fluxo = atmosférica</td><td class="n">0 → −1 (inspiração) → +1 (expiração)</td></tr>
+    <tr><td><b>Transpulmonar</b></td><td>Alveolar − pleural; mede as forças elásticas que tendem a colapsar o pulmão (pressão de retração)</td><td class="n">≈ +5 a +7,5</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px">Sequência da inspiração: diafragma contrai → tórax expande → pleural mais negativa → transpulmonar aumenta → pulmão expande → alveolar fica negativa (−1) → ar entra (≈ 0,5 L em 2 s) → alveolar volta a 0.</p>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 338" role="img" aria-label="Durante uma respiração: volume sobe 0,5 L, pressão alveolar fica negativa na inspiração e positiva na expiração, pressão pleural vai de −5 a −7,5">
+   <line x1="340" y1="8" x2="340" y2="315" class="lm ld"/>
+   <text x="80" y="14" class="t sm b">Volume pulmonar: +0,5 L</text>
+   <path d="M80 90 C180 88 260 25 340 20 C420 25 500 88 600 90" class="la"/>
+   <g class="t sm cm" text-anchor="end"><text x="72" y="24">0,5</text><text x="72" y="94">0</text></g>
+   <text x="80" y="118" class="t sm b">Pressão alveolar (cmH₂O)</text>
+   <line x1="80" y1="160" x2="600" y2="160" class="gr"/>
+   <path d="M80 160 C140 190 200 190 210 190 C280 190 300 165 340 160 C380 130 400 130 470 130 C540 130 560 155 600 160" class="lb"/>
+   <g class="t sm cm" text-anchor="end"><text x="72" y="135">+1</text><text x="72" y="164">0</text><text x="72" y="194">−1</text></g>
+   <text x="80" y="226" class="t sm b">Pressão pleural (cmH₂O)</text>
+   <path d="M80 240 C180 245 260 295 340 300 C420 295 500 245 600 240" class="lr"/>
+   <g class="t sm cm" text-anchor="end"><text x="72" y="244">−5</text><text x="72" y="304">−7,5</text></g>
+   <g class="t b" text-anchor="middle"><text x="210" y="332">Inspiração</text><text x="470" y="332">Expiração</text></g>
+  </svg></div><figcaption>A pleural sempre negativa mantém o pulmão aberto. Quando ela fica mais negativa, o pulmão expande, a alveolar cai a −1 e o ar entra; na expiração a alveolar vai a +1 e o ar sai.</figcaption></figure>
+
+  <p><b>Pneumotórax:</b> ar entra na cavidade pleural, a pressão pleural iguala a atmosférica e o pulmão colapsa por sua retração elástica.</p>
+  <h3>Complacência pulmonar</h3>
+  <p>Variação de volume por variação de pressão transpulmonar: ≈ <b>200 mL/cmH₂O</b> (pulmões); pulmão + caixa torácica ≈ 110 mL/cmH₂O. A curva tem <b>histerese</b> (curva da inspiração diferente da expiração). ↓ complacência: fibrose, edema, falta de surfactante; ↑ complacência: enfisema (perda de elastina).</p>
+  <p>As forças elásticas vêm ⅓ do <b>tecido</b> (elastina, colágeno) e ⅔ da <b>tensão superficial</b> da interface ar-líquido (prova: pulmão cheio de salina, sem interface, distende com muito menos pressão).</p>
+  <h3>Tensão superficial e surfactante</h3>
+  <p>A água na superfície dos alvéolos tende a contrair, como numa bolha, gerando pressão de colapso. <b>Lei de Laplace:</b> P = 2T/r → quanto <b>menor</b> o alvéolo, maior a pressão de colapso.</p>
+  <p><b>Surfactante</b> (pneumócitos tipo II): mistura de fosfolipídios (principalmente <b>dipalmitoilfosfatidilcolina</b>), apoproteínas e Ca²⁺. Reduz a tensão de ≈ 50 (líquido alveolar sem surfactante; água pura 72) para 5–30 dinas/cm. Efeitos: ↑ complacência, ↓ trabalho respiratório, estabiliza alvéolos de tamanhos diferentes (mais concentrado nos menores), ajuda a manter os alvéolos secos.</p>
+  <p><b>Síndrome do desconforto respiratório do recém-nascido</b> (membrana hialina): prematuros, o surfactante começa a ser secretado no 6º–7º mês. Tratamento: corticoide pré-natal, surfactante exógeno.</p>
+  <p><b>Trabalho respiratório:</b> elástico (complacência), resistência tecidual e resistência das vias aéreas. Em repouso, ≈ 3–5% da energia total do corpo.</p>
+ </div><div class="side">
+  <div class="fx">P transpulmonar = P alveolar − P pleural</div>
+  <div class="fx">Complacência = ΔV / ΔP</div>
+  <div class="fx">Laplace: P = 2T / r</div>
+  <div class="trap"><strong>Cai na prova</strong>Explique por que a pressão alveolar fica negativa na inspiração e por que a expiração tranquila é passiva.</div>
+  <div class="trap"><strong>Pegadinha</strong>Sem surfactante, alvéolo pequeno esvazia no grande. Com surfactante, os dois ficam estáveis.</div>
+ </div></div></article>
+
+ <article class="obj" id="o4-3"><header><h3>Volumes e capacidades; ventilação pulmonar e alveolar<small>Cap. 37</small></h3><label class="chk"><input type="checkbox" data-k="o4-3">Revisado</label></header>
+ <div class="body"><div>
+  <div class="scroll"><table>
+   <thead><tr><th>Volume / capacidade</th><th>Definição</th><th class="n">Valor</th></tr></thead>
+   <tbody>
+    <tr><td><b>Volume corrente (VC)</b></td><td>Inspirado/expirado em cada respiração normal</td><td class="n">500 mL</td></tr>
+    <tr><td><b>Volume de reserva inspiratório (VRI)</b></td><td>Extra inspirado além do VC, com esforço</td><td class="n">3000 mL</td></tr>
+    <tr><td><b>Volume de reserva expiratório (VRE)</b></td><td>Extra expirado com força após expiração normal</td><td class="n">1100 mL</td></tr>
+    <tr><td><b>Volume residual (VR)</b></td><td>Fica no pulmão após expiração forçada máxima</td><td class="n">1200 mL</td></tr>
+    <tr><td><b>Capacidade inspiratória</b></td><td>VC + VRI</td><td class="n">3500 mL</td></tr>
+    <tr><td><b>Capacidade residual funcional (CRF)</b></td><td>VRE + VR (o que fica no fim da expiração normal)</td><td class="n">2300 mL</td></tr>
+    <tr><td><b>Capacidade vital (CV)</b></td><td>VRI + VC + VRE</td><td class="n">4600 mL</td></tr>
+    <tr><td><b>Capacidade pulmonar total</b></td><td>CV + VR</td><td class="n">5800 mL</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px">Na mulher, valores ≈ 20–25% menores; maiores em atletas e pessoas grandes. A <b>espirometria não mede VR</b>, logo nem CRF nem CPT: para eles, diluição de hélio ou pletismografia.</p>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 760 330" role="img" aria-label="Espirograma com volumes e capacidades pulmonares">
+   <g class="gr ld"><line x1="40" y1="20" x2="450" y2="20"/><line x1="40" y1="170" x2="450" y2="170"/><line x1="40" y1="195" x2="450" y2="195"/><line x1="40" y1="250" x2="450" y2="250"/><line x1="40" y1="310" x2="450" y2="310"/></g>
+   <path d="M40 195 C50 195 50 170 60 170 C70 170 70 195 80 195 C90 195 90 170 100 170 C110 170 110 195 120 195 C130 195 130 170 140 170 C150 170 150 195 160 195 C170 195 170 170 180 170 C190 170 190 195 200 195 C220 195 225 20 245 20 C265 20 280 250 300 250 C320 250 325 195 345 195 C355 195 355 170 365 170 C375 170 375 195 385 195 C395 195 395 170 405 170 C415 170 415 195 425 195" class="lr" stroke-linejoin="round"/>
+   <g class="ln"><path d="M463 20 H473 M468 20 V170 M463 170 H473"/><path d="M463 170 H473 M468 170 V195 M463 195 H473"/><path d="M463 195 H473 M468 195 V250 M463 250 H473"/><path d="M463 250 H473 M468 250 V310 M463 310 H473"/></g>
+   <g class="t sm b"><text x="478" y="100">VRI 3000</text><text x="478" y="188">VC 500</text><text x="478" y="227">VRE 1100</text><text x="478" y="285">VR 1200</text></g>
+   <g class="lb"><path d="M555 20 H565 M560 20 V195 M555 195 H565"/><path d="M555 197 H565 M560 197 V310 M555 310 H565"/><path d="M645 20 H655 M650 20 V250 M645 250 H655"/><path d="M715 20 H725 M720 20 V310 M715 310 H725"/></g>
+   <g class="t sm b cb"><text x="570" y="112">CI 3500</text><text x="570" y="258">CRF 2300</text><text transform="translate(668 135) rotate(-90)" text-anchor="middle">CV 4600</text><text transform="translate(738 165) rotate(-90)" text-anchor="middle">CPT 5800</text></g>
+   <text x="60" y="290" class="t sm cm">o VR nunca sai: espirômetro não mede</text>
+  </svg></div><figcaption>Volumes (preto) são “andares” separados; capacidades (azul) somam andares. CRF = o que sobra no fim de uma expiração normal; CV = tudo que dá para mover; CPT = tudo.</figcaption></figure>
+<h3>Ventilação</h3>
+  <ul>
+   <li><b>Volume-minuto</b> = VC × FR = 500 × 12 ≈ <b>6 L/min</b>.</li>
+   <li><b>Ventilação alveolar</b> = (VC − espaço morto) × FR = (500 − 150) × 12 ≈ <b>4,2 L/min</b>. É a que importa para a troca gasosa.</li>
+   <li><b>Espaço morto anatômico</b> ≈ 150 mL (zona de condução). <b>Alveolar</b>: alvéolos ventilados sem perfusão. <b>Fisiológico</b> = anatômico + alveolar (no saudável ≈ igual ao anatômico). Medido pelo método de Bohr / nitrogênio.</li>
+   <li>Só ≈ 1/7 do ar alveolar é trocado a cada respiração (350 mL num CRF de 2300): isso <b>estabiliza</b> os gases no sangue.</li>
+   <li>Respiração rápida e superficial é ineficiente: ex. VC 150, FR 40 → volume-minuto 6 L mas ventilação alveolar ≈ 0.</li>
+  </ul>
+  <p><b>Padrões:</b> obstrutivo (asma, DPOC): VEF1/CVF &lt; 70% (normal ≈ 80%), VR e CPT ↑. Restritivo (fibrose): volumes todos ↓, VEF1/CVF normal ou ↑.</p>
+ </div><div class="side">
+  <div class="stack" aria-label="Volumes pulmonares empilhados">
+   <div class="seg" style="background:#5b6fd1;flex:30"><span>VRI</span><span>3000</span></div>
+   <div class="seg" style="background:#b0102c;flex:5;min-height:34px"><span>VC</span><span>500</span></div>
+   <div class="seg" style="background:#1f3f9a;flex:11"><span>VRE</span><span>1100</span></div>
+   <div class="seg" style="background:#4a4146;flex:12"><span>VR</span><span>1200</span></div>
+  </div>
+  <p class="cap">Pilha da CPT (5800 mL). CV = três de cima; CRF = dois de baixo.</p>
+  <div class="fx">V̇A = (VC − VD) × FR</div>
+  <div class="trap"><strong>Cai na prova</strong>Capacidade = soma de 2 ou mais volumes. Calcule ventilação alveolar e diferencie de volume-minuto.</div>
+ </div></div></article>
+
+ <article class="obj" id="o4-4"><header><h3>Circulação pulmonar e perfusão<small>Cap. 38</small></h3><label class="chk"><input type="checkbox" data-k="o4-4">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Duas circulações:</b> <b>brônquica</b> (alta pressão, sistêmica, nutre as vias aéreas; ≈ 1–2% do DC, drena em parte para as veias pulmonares → “shunt fisiológico”) e <b>pulmonar</b> (baixa pressão, alto fluxo, troca gasosa). Linfáticos removem líquido e partículas.</p>
+  <p><b>Características:</b> artéria pulmonar com parede fina (⅓ da aorta), muito distensível (complacência ≈ 7 mL/mmHg); <b>baixa resistência</b>; recebe todo o débito do VD (≈ 5 L/min).</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Local</th><th class="n">mmHg</th></tr></thead>
+   <tbody>
+    <tr><td>VD</td><td class="n">25 / 0–1</td></tr>
+    <tr><td>Artéria pulmonar</td><td class="n">25 / 8 (média 15)</td></tr>
+    <tr><td>Capilar pulmonar</td><td class="n">≈ 7</td></tr>
+    <tr><td>Átrio esquerdo / veias pulmonares</td><td class="n">≈ 2 (1–5)</td></tr>
+    <tr><td>Pressão em cunha (capilar pulmonar ocluído)</td><td class="n">≈ 5</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px"><b>Volume sanguíneo pulmonar</b> ≈ 450 mL (9% do total; ≈ 70 mL nos capilares). Funciona como <b>reservatório</b>: pode ir de 50% a 200% do normal (ex.: IC esquerda ou estenose mitral aumentam; hemorragia, o pulmão cede sangue).</p>
+  <p><b>Vasoconstrição hipóxica:</b> quando o O₂ alveolar cai abaixo de ≈ 70% do normal (&lt; 73 mmHg), os vasos adjacentes <b>contraem</b> (o oposto dos vasos sistêmicos). Desvia sangue para alvéolos bem ventilados, melhorando a relação V/Q. Na altitude ou hipóxia global → hipertensão pulmonar.</p>
+  <h3>Zonas de fluxo (efeito da gravidade)</h3>
+  <p>Em pé, a pressão arterial pulmonar no ápice é ≈ 15 mmHg menor e na base ≈ 8 mmHg maior que no nível do coração.</p>
+  <ul>
+   <li><b>Zona 1</b>: sem fluxo; pressão alveolar &gt; capilar o tempo todo. Não existe normalmente (hemorragia, ventilação com pressão positiva).</li>
+   <li><b>Zona 2</b>: fluxo <b>intermitente</b>, só na sístole; ápices em pé (≈ 10 cm acima do coração).</li>
+   <li><b>Zona 3</b>: fluxo <b>contínuo</b>; bases, e o pulmão todo deitado.</li>
+  </ul>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 300" role="img" aria-label="Pulmão em pé: ápice em zona 2 com pouco fluxo, base em zona 3 com muito fluxo">
+   <defs><clipPath id="wl"><path d="M160 20 C100 20 60 120 60 200 C60 260 90 290 160 290 C230 290 260 260 260 200 C260 120 220 20 160 20 Z"/></clipPath></defs>
+   <g clip-path="url(#wl)"><rect x="50" y="10" width="220" height="110" class="fp"/><rect x="50" y="120" width="220" height="180" class="fd"/></g>
+   <path d="M160 20 C100 20 60 120 60 200 C60 260 90 290 160 290 C230 290 260 260 260 200 C260 120 220 20 160 20 Z" class="ln"/>
+   <text x="160" y="80" class="t lg" text-anchor="middle">Zona 2</text><text x="160" y="215" class="t lg" text-anchor="middle">Zona 3</text>
+   <text x="290" y="18" class="t sm b">Fluxo sanguíneo</text>
+   <g class="fr"><rect x="290" y="30" width="20" height="14" rx="3"/><rect x="290" y="60" width="42" height="14" rx="3"/><rect x="290" y="90" width="64" height="14" rx="3"/><rect x="290" y="120" width="86" height="14" rx="3"/><rect x="290" y="150" width="108" height="14" rx="3"/><rect x="290" y="180" width="130" height="14" rx="3"/><rect x="290" y="210" width="152" height="14" rx="3"/><rect x="290" y="240" width="174" height="14" rx="3"/><rect x="290" y="270" width="196" height="14" rx="3"/></g>
+   <g class="t sm"><text x="500" y="56" class="b">Ápice: zona 2</text><text x="500" y="74">fluxo só na sístole</text><text x="500" y="92">V/Q alto</text><text x="500" y="196" class="b">Base: zona 3</text><text x="500" y="214">fluxo contínuo</text><text x="500" y="232">V/Q baixo</text></g>
+  </svg></div><figcaption>Em pé, a gravidade concentra sangue na base. Zona 1 (sem fluxo) não existe no normal: só em hemorragia ou ventilação com pressão positiva. No exercício o ápice vira zona 3.</figcaption></figure>
+<p><b>No exercício</b> o fluxo sobe 4–7× com pouco aumento de pressão, por <b>recrutamento</b> de capilares fechados e <b>distensão</b> dos abertos (e o ápice vira zona 3). Tempo da hemácia no capilar ≈ 0,8 s em repouso e ≈ 0,3 s no exercício.</p>
+  <h3>Líquido nos pulmões</h3>
+  <p>Forças capilares pulmonares: hidrostática ≈ 7, intersticial ≈ −8, oncótica intersticial ≈ 14 (para fora) contra oncótica plasmática ≈ 28 → filtração efetiva ≈ +1 mmHg, drenada pelos linfáticos. Interstício negativo mantém os <b>alvéolos secos</b>.</p>
+  <p><b>Edema pulmonar</b> quando a pressão capilar passa de ≈ <b>28 mmHg</b> (iguala a oncótica): causas típicas IC esquerda e estenose mitral; também lesão capilar (pneumonia, gases tóxicos). Fator de segurança agudo ≈ 21 mmHg; crônico até 40–45 (linfáticos crescem).</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Comparar circulação pulmonar × sistêmica: mesmo fluxo, pressões ≈ 1/6, resistência ≈ 1/7–1/10, e resposta oposta à hipóxia.</div>
+  <div class="trap"><strong>Pegadinha</strong>Zona 1 não ocorre no pulmão normal. O ápice em pé é zona 2.</div>
+ </div></div></article>
+
+ <div class="quiz"><h3>Autoteste do Problema 4</h3>
+  <details class="q"><summary>VC 400 mL, FR 20, espaço morto 150 mL. Volume-minuto e ventilação alveolar?</summary><div>Volume-minuto = 8 L/min. Ventilação alveolar = (400 − 150) × 20 = 5 L/min.</div></details>
+  <details class="q"><summary>Por que um prematuro de 28 semanas tem insuficiência respiratória?</summary><div>Falta surfactante: tensão superficial alta, alvéolos colapsam (Laplace), complacência baixa e trabalho respiratório enorme.</div></details>
+  <details class="q"><summary>No fim de uma expiração tranquila, quanto vale a pressão alveolar e qual volume fica no pulmão?</summary><div>Pressão alveolar 0 (atmosférica); fica a CRF (≈ 2300 mL).</div></details>
+  <details class="q"><summary>O que acontece com a perfusão de um segmento com brônquio obstruído?</summary><div>O O₂ alveolar cai → vasoconstrição hipóxica → o sangue é desviado para áreas ventiladas.</div></details>
+  <details class="q"><summary>Qual volume a espirometria simples não mede?</summary><div>Volume residual (e por isso também CRF e CPT).</div></details>
+ </div>
+</div></section>
+
+<!-- ===================== PROBLEMA 5 ===================== -->
+<section class="band prob" id="p5"><div class="wrap">
+ <div class="ph"><i class="num">5</i><h2>Difusão, relação V/Q e transporte de O₂ e CO₂</h2></div>
+ <p class="sub">Guyton caps 39 e 40. Os gases se movem só por diferença de pressão parcial; a hemoglobina é quem torna o transporte possível.</p>
+
+ <article class="obj" id="o5-1"><header><h3>Difusão dos gases pela membrana respiratória<small>Cap. 39</small></h3><label class="chk"><input type="checkbox" data-k="o5-1">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Pressão parcial</b> (lei de Dalton): cada gás exerce pressão proporcional à sua fração. No líquido, a pressão parcial depende da concentração dissolvida e do <b>coeficiente de solubilidade</b> (lei de Henry). O <b>CO₂ é ≈ 20× mais solúvel</b> que o O₂.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>mmHg</th><th class="n">Ar atmosférico</th><th class="n">Umidificado</th><th class="n">Alveolar</th><th class="n">Expirado</th></tr></thead>
+   <tbody>
+    <tr><td>PO₂</td><td class="n">159</td><td class="n">149</td><td class="n">104</td><td class="n">120</td></tr>
+    <tr><td>PCO₂</td><td class="n">0,3</td><td class="n">0,3</td><td class="n">40</td><td class="n">27</td></tr>
+    <tr><td>PH₂O</td><td class="n">3,7</td><td class="n">47</td><td class="n">47</td><td class="n">47</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px">O ar alveolar é diferente do atmosférico porque: só ≈ 1/7 é renovado por respiração, O₂ é absorvido continuamente, CO₂ entra continuamente, e o ar é umidificado (PH₂O 47 mmHg a 37 °C dilui os outros gases).</p>
+  <h3>A membrana respiratória</h3>
+  <p>6 camadas: líquido com surfactante → epitélio alveolar → membrana basal epitelial → espaço intersticial → membrana basal capilar → endotélio. Espessura média ≈ <b>0,6 µm</b> (até 0,2); área total ≈ <b>70 m²</b>; 60–140 mL de sangue nos capilares; hemácia (≈ 8 µm) espremida no capilar (≈ 5 µm) encosta na parede.</p>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 290" role="img" aria-label="Membrana respiratória: O2 passa do alvéolo para o capilar e CO2 do capilar para o alvéolo, atravessando seis camadas">
+   <rect x="20" y="10" width="400" height="120" rx="36" class="fq"/>
+   <text x="235" y="58" class="t lg" text-anchor="middle">Alvéolo</text><text x="235" y="84" class="t" text-anchor="middle">PO₂ 104 · PCO₂ 40</text>
+   <rect x="20" y="138" width="400" height="40" class="fy"/>
+   <g class="lm"><line x1="20" y1="145" x2="420" y2="145"/><line x1="20" y1="152" x2="420" y2="152"/><line x1="20" y1="159" x2="420" y2="159"/><line x1="20" y1="165" x2="420" y2="165"/><line x1="20" y1="171" x2="420" y2="171"/></g>
+   <rect x="20" y="186" width="400" height="56" rx="28" fill="url(#gcap2)"/>
+   <g fill="#f0a0ac" stroke="#fff" stroke-width="1.5"><ellipse cx="80" cy="214" rx="22" ry="12"/><ellipse cx="170" cy="214" rx="22" ry="12"/><ellipse cx="260" cy="214" rx="22" ry="12"/><ellipse cx="350" cy="214" rx="22" ry="12"/></g>
+   <g class="lr" stroke-width="4"><line x1="110" y1="96" x2="110" y2="198" marker-end="url(#mr)"/><line x1="135" y1="96" x2="135" y2="198" marker-end="url(#mr)"/></g>
+   <g class="lb" stroke-width="4"><line x1="310" y1="198" x2="310" y2="98" marker-end="url(#mb)"/><line x1="335" y1="198" x2="335" y2="98" marker-end="url(#mb)"/></g>
+   <text x="100" y="120" class="t b cr" text-anchor="end">O₂</text><text x="345" y="120" class="t b cb">CO₂</text>
+   <text x="24" y="268" class="t sm">chega: PO₂ 40 · PCO₂ 45</text><text x="416" y="268" class="t sm" text-anchor="end">sai: PO₂ 104 · PCO₂ 40</text>
+   <text x="440" y="22" class="t b">6 camadas (≈ 0,6 µm)</text>
+   <rect x="440" y="34" width="190" height="28" rx="6" class="fq"/><rect x="440" y="66" width="190" height="28" rx="6" class="fs"/><rect x="440" y="98" width="190" height="28" rx="6" class="fy"/><rect x="440" y="130" width="190" height="28" rx="6" class="fs"/><rect x="440" y="162" width="190" height="28" rx="6" class="fy"/><rect x="440" y="194" width="190" height="28" rx="6" class="fp"/>
+   <g class="t sm"><text x="448" y="53">líquido + surfactante</text><text x="448" y="85">epitélio alveolar</text><text x="448" y="117">membrana basal</text><text x="448" y="149">interstício</text><text x="448" y="181">membrana basal capilar</text><text x="448" y="213">endotélio</text></g>
+   <text x="440" y="250" class="t sm b">área ≈ 70 m²</text>
+  </svg></div><figcaption>Os gases só andam do lado de maior para o de menor pressão parcial. Membrana fina e área enorme favorecem; edema e fibrose engrossam, enfisema tira área.</figcaption></figure>
+<h3>Fatores que determinam a difusão (lei de Fick)</h3>
+  <ul>
+   <li><b>Espessura</b> da membrana: ↑ no edema e fibrose → ↓ difusão.</li>
+   <li><b>Área</b>: ↓ no enfisema e na ressecção pulmonar.</li>
+   <li><b>Coeficiente de difusão</b> (solubilidade ÷ √peso molecular): relativo O₂ = 1; <b>CO₂ ≈ 20</b>; CO ≈ 0,81; N₂ ≈ 0,53.</li>
+   <li><b>Diferença de pressão parcial</b> entre alvéolo e sangue.</li>
+  </ul>
+  <p><b>Capacidade de difusão</b> do O₂ ≈ <b>21 mL/min/mmHg</b> em repouso (× gradiente médio ≈ 11 mmHg ≈ 230 mL O₂/min); no exercício até ≈ 65 (recrutamento de capilares e melhor V/Q). CO₂ ≈ 400–450 em repouso. Medida com <b>monóxido de carbono</b> (DLCO).</p>
+  <h3>Gradientes no caminho</h3>
+  <ul>
+   <li><b>O₂:</b> sangue venoso chega com PO₂ 40; alveolar 104 → equilibra no <b>primeiro terço</b> do capilar (reserva de tempo para o exercício). Mistura com sangue brônquico (shunt ≈ 2%) → arterial ≈ <b>95</b>. Interstício ≈ 40; célula ≈ 23 (basta 1–3 mmHg para a mitocôndria).</li>
+   <li><b>CO₂:</b> célula 46 → interstício 45 → venoso 45 → alveolar 40 → arterial 40. Diferença de só ≈ 5 mmHg basta, por causa da alta difusibilidade.</li>
+  </ul>
+ </div><div class="side">
+  <div class="fx">D ∝ ΔP × A × S / (d × √PM)</div>
+  <div class="trap"><strong>Cai na prova</strong>Liste os 4 fatores da difusão e uma doença que altera cada um.</div>
+  <div class="trap"><strong>Pegadinha</strong>A diferença de PCO₂ é pequena (5 mmHg), mas a de PO₂ é grande (64 mmHg): o CO₂ compensa com difusibilidade ≈ 20× maior.</div>
+ </div></div></article>
+
+ <article class="obj" id="o5-2"><header><h3>Relação ventilação/perfusão (V/Q)<small>Cap. 39</small></h3><label class="chk"><input type="checkbox" data-k="o5-2">Revisado</label></header>
+ <div class="body"><div>
+  <p>Ventilação alveolar ≈ 4,2 L/min ÷ fluxo ≈ 5 L/min → <b>V/Q normal ≈ 0,8</b>. Para trocar bem, cada alvéolo precisa de ventilação e perfusão proporcionais.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>V/Q</th><th>Situação</th><th class="n">PO₂ alveolar</th><th class="n">PCO₂ alveolar</th></tr></thead>
+   <tbody>
+    <tr><td><b>0</b></td><td>Perfundido sem ventilação = <b>shunt</b>: gases iguais ao sangue venoso</td><td class="n">40</td><td class="n">45</td></tr>
+    <tr><td><b>Normal</b></td><td>Equilíbrio</td><td class="n">104</td><td class="n">40</td></tr>
+    <tr><td><b>∞</b></td><td>Ventilado sem perfusão = <b>espaço morto</b>: gases iguais ao ar inspirado umidificado</td><td class="n">149</td><td class="n">0</td></tr>
+   </tbody></table></div>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 262" role="img" aria-label="Três unidades alvéolo-capilar: shunt com via aérea bloqueada, normal, e espaço morto com capilar bloqueado">
+   <g class="lk"><line x1="110" y1="0" x2="110" y2="38"/><line x1="320" y1="0" x2="320" y2="38"/><line x1="530" y1="0" x2="530" y2="38"/></g>
+   <circle cx="110" cy="80" r="42" class="fy bx"/><circle cx="320" cy="80" r="42" class="fq bx"/><circle cx="530" cy="80" r="42" class="fq bx"/>
+   <text x="110" y="85" class="t sm" text-anchor="middle">líquido</text><text x="320" y="85" class="t sm" text-anchor="middle">ar</text><text x="530" y="85" class="t sm" text-anchor="middle">ar</text>
+   <rect x="30" y="130" width="160" height="26" rx="13" class="fb"/><rect x="240" y="130" width="160" height="26" rx="13" fill="url(#gcap2)"/><rect x="450" y="130" width="160" height="26" rx="13" class="fl"/>
+   <g class="lr" stroke-width="5"><path d="M96 10 L124 34 M124 10 L96 34"/><path d="M516 131 L544 155 M544 131 L516 155"/></g>
+   <g class="t b" text-anchor="middle"><text x="110" y="184">V/Q = 0 · shunt</text><text x="320" y="184">V/Q ≈ 0,8 · normal</text><text x="530" y="184">V/Q = ∞ · espaço morto</text></g>
+   <g class="t sm" text-anchor="middle"><text x="110" y="204">PO₂ 40 · PCO₂ 45</text><text x="320" y="204">PO₂ 104 · PCO₂ 40</text><text x="530" y="204">PO₂ 149 · PCO₂ 0</text></g>
+   <g class="t sm cm" text-anchor="middle"><text x="110" y="224">pneumonia, edema, atelectasia</text><text x="320" y="224">ventilação = perfusão</text><text x="530" y="224">embolia pulmonar</text><text x="110" y="244">O₂ a 100% quase não ajuda</text><text x="530" y="244">ventilação desperdiçada</text></g>
+  </svg></div><figcaption>Sem ventilação, o alvéolo fica com gases de sangue venoso (shunt). Sem perfusão, fica com gases de ar inspirado (espaço morto). O normal está entre os dois.</figcaption></figure>
+<ul style="margin-top:12px">
+   <li><b>Shunt fisiológico</b>: todo sangue que não é oxigenado (V/Q abaixo do normal + sangue brônquico). Um shunt verdadeiro <b>não melhora com O₂ a 100%</b>, porque o sangue não passa por alvéolo ventilado.</li>
+   <li><b>Espaço morto fisiológico</b>: ventilação desperdiçada (V/Q acima do normal + espaço morto anatômico).</li>
+   <li><b>No pulmão em pé:</b> ventilação e perfusão são maiores na base, mas a perfusão cresce mais. <b>Ápice: V/Q alto</b> (≈ 2,5× o ideal; espaço morto fisiológico). <b>Base: V/Q baixo</b> (um pouco de shunt). No exercício, o ápice recebe mais sangue e a relação melhora.</li>
+   <li><b>DPOC:</b> bronquite (obstrução, áreas pouco ventiladas → shunt) e enfisema (destruição de paredes e capilares → espaço morto). Embolia pulmonar → V/Q alto na área sem fluxo.</li>
+   <li>A <b>vasoconstrição hipóxica</b> é o mecanismo local que tenta corrigir V/Q baixo.</li>
+  </ul>
+ </div><div class="side">
+  <div class="fx">V/Q ≈ 4,2 / 5 ≈ 0,8</div>
+  <div class="trap"><strong>Cai na prova</strong>V/Q = 0 → shunt (gás alveolar = venoso). V/Q = ∞ → espaço morto (gás = ar inspirado). Ápice alto, base baixo.</div>
+ </div></div></article>
+
+ <article class="obj" id="o5-3"><header><h3>Transporte de O₂ e CO₂ no sangue: o papel da hemoglobina<small>Cap. 40</small></h3><label class="chk"><input type="checkbox" data-k="o5-3">Revisado</label></header>
+ <div class="body"><div>
+  <h3 style="margin-top:6px">Oxigênio</h3>
+  <ul>
+   <li><b>97%</b> ligado à hemoglobina; <b>3%</b> dissolvido no plasma (0,003 mL/dL por mmHg).</li>
+   <li>Hb ≈ 15 g/dL × <b>1,34 mL O₂/g</b> ≈ <b>20 mL O₂/dL</b> (100% saturado). Arterial (sat 97%) ≈ 19,4; venoso (PO₂ 40, sat 75%) ≈ 14,4 → <b>≈ 5 mL O₂ entregues por dL</b> → 250 mL/min com DC de 5 L.</li>
+   <li><b>Coeficiente de utilização</b>: ≈ 25% em repouso; 75–85% no exercício intenso (venoso cai a PO₂ ≈ 15–20).</li>
+   <li><b>Curva de dissociação sigmoide</b> (cooperatividade: cada O₂ ligado facilita o próximo). <b>P50 ≈ 26 mmHg</b>.</li>
+   <li><b>Platô superior</b> = segurança: PO₂ alveolar pode cair a ≈ 60 mmHg com saturação ainda ≈ 89%. <b>Parte íngreme</b> = entrega: pequena queda de PO₂ nos tecidos libera muito O₂. A Hb funciona como <b>tampão do O₂ tecidual</b>, mantendo PO₂ tecidual 15–40 mmHg.</li>
+   <li><b>Desvio para a direita</b> (↓ afinidade, entrega mais O₂ aos tecidos): <b>↑ H⁺ (↓ pH), ↑ CO₂, ↑ temperatura, ↑ 2,3-BPG (DPG)</b>, exercício. O efeito do CO₂/H⁺ é o <b>efeito Bohr</b>.</li>
+   <li><b>Desvio para a esquerda</b> (↑ afinidade): o contrário, alcalose, hipotermia, <b>Hb fetal</b>, <b>monóxido de carbono</b>.</li>
+   <li><b>CO:</b> liga-se à Hb com afinidade ≈ <b>250×</b> a do O₂; PCO de só 0,4–0,6 mmHg pode ser letal. Não causa dispneia nem cianose (PO₂ normal). Tratamento: O₂ puro (às vezes hiperbárico) e CO₂ a 5% para estimular a respiração.</li>
+   <li>Mioglobina: armazena O₂ no músculo (curva muito à esquerda).</li>
+  </ul>
+  <h3>Dióxido de carbono</h3>
+  <p>≈ 4 mL CO₂/dL são levados dos tecidos aos pulmões. Três formas:</p>
+  <ul>
+   <li><b>Bicarbonato ≈ 70%</b>: nas hemácias a <b>anidrase carbônica</b> faz CO₂ + H₂O → H₂CO₃ → H⁺ + HCO₃⁻. O H⁺ é tamponado pela Hb; o HCO₃⁻ sai para o plasma trocando-se por Cl⁻ (<b>desvio do cloreto</b>, efeito Hamburger). No pulmão, tudo ao contrário.</li>
+   <li><b>Carbamino-hemoglobina ≈ 20–30%</b>: CO₂ ligado aos grupos amina da Hb (não ao heme).</li>
+   <li><b>Dissolvido ≈ 7%</b>.</li>
+  </ul>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 296" role="img" aria-label="CO2 do tecido entra na hemácia, vira bicarbonato pela anidrase carbônica, o bicarbonato sai trocado por cloreto e o H+ é tamponado pela hemoglobina">
+   <rect x="10" y="60" width="100" height="180" rx="12" class="fs bx"/>
+   <text x="60" y="140" class="t b" text-anchor="middle">Tecido</text><text x="60" y="168" class="t lg cr" text-anchor="middle">CO₂</text>
+   <ellipse cx="350" cy="150" rx="190" ry="110" class="fp bx"/>
+   <text x="350" y="62" class="t b" text-anchor="middle">Hemácia</text>
+   <line x1="112" y1="120" x2="178" y2="120" class="lb" marker-end="url(#mb)"/><text x="140" y="110" class="t sm b" text-anchor="middle">CO₂</text>
+   <g class="t b" text-anchor="middle"><text x="232" y="126">CO₂ + H₂O</text><text x="340" y="126">H₂CO₃</text><text x="458" y="126">H⁺ + HCO₃⁻</text></g>
+   <line x1="276" y1="121" x2="304" y2="121" class="ln" marker-end="url(#mk)"/><line x1="374" y1="121" x2="402" y2="121" class="ln" marker-end="url(#mk)"/>
+   <text x="290" y="98" class="t sm ca b" text-anchor="middle">anidrase carbônica</text>
+   <line x1="440" y1="134" x2="428" y2="172" class="ln" marker-end="url(#mk)"/><text x="420" y="192" class="t sm" text-anchor="middle">H⁺ tamponado pela Hb</text>
+   <line x1="500" y1="112" x2="590" y2="96" class="lb" marker-end="url(#mb)"/><text x="594" y="88" class="t sm b cb">HCO₃⁻</text><text x="594" y="106" class="t sm b cb">≈ 70%</text>
+   <line x1="610" y1="166" x2="530" y2="166" class="la" marker-end="url(#ma)"/><text x="598" y="186" class="t sm b ca">Cl⁻</text>
+   <line x1="190" y1="130" x2="214" y2="208" class="ln" marker-end="url(#mk)"/><text x="300" y="232" class="t sm" text-anchor="middle">CO₂ + Hb → carbamino-Hb (≈ 23%)</text>
+   <text x="10" y="284" class="t sm">≈ 7% vai dissolvido no plasma</text><text x="600" y="30" class="t sm cm" text-anchor="end">plasma</text>
+  </svg></div><figcaption>Nos tecidos o CO₂ entra na hemácia e vira bicarbonato; o bicarbonato sai em troca de cloreto (desvio do cloreto). No pulmão, tudo acontece ao contrário.</figcaption></figure>
+<p><b>Efeito Haldane:</b> a ligação do O₂ à Hb torna-a um ácido mais forte e <b>expulsa CO₂</b> do sangue no pulmão; nos tecidos, a Hb desoxigenada liga mais CO₂ e H⁺. Dobra o transporte efetivo de CO₂. (Bohr = CO₂ afeta o O₂; Haldane = O₂ afeta o CO₂.)</p>
+  <p>Conteúdo de CO₂: arterial (PCO₂ 40) ≈ 48 vol%; venoso (PCO₂ 45) ≈ 52 vol%. pH venoso ≈ 7,37 contra arterial 7,41. <b>Quociente respiratório</b> = CO₂ produzido ÷ O₂ consumido ≈ 0,8 (carboidratos 1,0; gorduras 0,7).</p>
+ </div><div class="side">
+  <div class="fig" id="odc" style="min-height:320px" aria-label="Curva de dissociação da oxi-hemoglobina normal e desviada para a direita"><svg id="odcs"></svg></div>
+  <p class="cap">Curva calculada pela equação de Hill (P50 26 e 32 mmHg). Pontos: venoso (40 mmHg, 75%) e arterial (95–100 mmHg, 97%).</p>
+  <div class="fx">CaO₂ = 1,34 × Hb × SaO₂ + 0,003 × PaO₂</div>
+  <div class="trap"><strong>Cai na prova</strong>Os 4 fatores que desviam para a direita: CO₂, ácido (H⁺), temperatura, 2,3-BPG. Bohr × Haldane.</div>
+  <div class="trap"><strong>Pegadinha</strong>Na intoxicação por CO, a PaO₂ é normal; o que cai é o conteúdo de O₂ (saturação real).</div>
+ </div></div></article>
+
+ <div class="quiz"><h3>Autoteste do Problema 5</h3>
+  <details class="q"><summary>Por que a PO₂ arterial (95) é menor que a alveolar (104)?</summary><div>Mistura com sangue venoso do shunt fisiológico (circulação brônquica e áreas de V/Q baixo, ≈ 2% do fluxo).</div></details>
+  <details class="q"><summary>Na fibrose pulmonar, qual fator da difusão piora primeiro e qual gás sofre mais?</summary><div>Aumenta a espessura da membrana; o O₂ sofre mais porque o CO₂ difunde ≈ 20× melhor.</div></details>
+  <details class="q"><summary>Músculo em exercício: por que libera mais O₂?</summary><div>↑ CO₂, ↑ H⁺, ↑ temperatura (e 2,3-BPG) desviam a curva para a direita, e a PO₂ tecidual baixa cai na parte íngreme da curva.</div></details>
+  <details class="q"><summary>Paciente com shunt grande recebe O₂ a 100%. A PaO₂ normaliza?</summary><div>Não. O sangue do shunt nunca encontra alvéolo ventilado; O₂ suplementar melhora pouco.</div></details>
+  <details class="q"><summary>Qual a principal forma de transporte de CO₂ e qual enzima é essencial?</summary><div>Bicarbonato (≈ 70%), formado pela anidrase carbônica dentro das hemácias, com desvio do cloreto.</div></details>
+  <details class="q"><summary>Calcule o conteúdo arterial de O₂ com Hb 15, sat 97%, PaO₂ 95.</summary><div>1,34 × 15 × 0,97 ≈ 19,5 + 0,003 × 95 ≈ 0,29 → ≈ 19,8 mL O₂/dL.</div></details>
+ </div>
+</div></section>
+
+<!-- ===================== INTEGRAÇÃO CLÍNICA ===================== -->
+<section class="band prob" id="clinica" style="border-top-color:var(--ambk)"><div class="wrap">
+ <div class="ph"><i class="num" style="background:var(--ambk)">+</i><h2>Integração clínica: o que as provas T27 e T28 cobraram</h2></div>
+ <p class="sub">As provas anteriores misturam os problemas em casos clínicos: pressão arterial, SRAA, insuficiência cardíaca, pleura, dispneia e insuficiência renal. Este bloco cobre o que faltava no guia.</p>
+
+ <article class="obj" id="o6-1"><header><h3>Controle da pressão arterial: barorreflexo e SRAA<small>Caiu: T27 q4, q14, q17 · T28 q3, q5, q6, q7, q8, q12, q16</small></h3><label class="chk"><input type="checkbox" data-k="o6-1">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Fórmula de tudo:</b> <span class="k">PA = DC × RVP</span> (resistência vascular periférica). Toda alteração de PA se explica por mudança do débito, da resistência, ou dos dois.</p>
+  <h3>Barorreflexo (controle rápido, em segundos)</h3>
+  <ul>
+   <li><b>Barorreceptores</b> (receptores de estiramento) no <b>seio carotídeo</b> (aferência pelo nervo de Hering → <b>glossofaríngeo</b>) e no <b>arco aórtico</b> (aferência pelo <b>vago</b>) → núcleo do trato solitário no bulbo.</li>
+   <li><b>PA cai</b> (ex.: levantar rápido) → barorreceptores disparam <b>menos</b> → <b>↑ simpático</b> e ↓ vago → <b>taquicardia, ↑ contratilidade, vasoconstrição</b> arteriolar (↑ RVP) e venosa (↑ retorno venoso) → PA volta.</li>
+   <li><b>PA sobe</b> → disparam mais → ↑ vago e ↓ simpático → bradicardia e vasodilatação.</li>
+   <li><b>Hipotensão ortostática:</b> falha dessa resposta (comum no idoso) → tontura ou desmaio ao levantar.</li>
+   <li>O barorreflexo se <b>adapta</b> em 1–2 dias, por isso não controla a PA a longo prazo; isso é papel do <b>rim</b> (natriurese de pressão, SRAA).</li>
+  </ul>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 220" role="img" aria-label="Barorreflexo: PA cai, barorreceptores disparam menos, bulbo aumenta simpático, coração e vasos respondem e a PA volta">
+   <g class="bx"><rect x="10" y="10" width="190" height="62" rx="10" class="fp"/><rect x="225" y="10" width="190" height="62" rx="10" class="fs"/><rect x="440" y="10" width="190" height="62" rx="10" class="fs"/><rect x="440" y="148" width="190" height="62" rx="10" class="fy"/><rect x="225" y="148" width="190" height="62" rx="10" class="fy"/><rect x="10" y="148" width="190" height="62" rx="10" class="fq"/></g>
+   <g class="t" text-anchor="middle">
+    <text x="105" y="37" class="b">PA cai</text><text x="105" y="57" class="sm">(ex.: levantar rápido)</text>
+    <text x="320" y="37" class="b">Barorreceptores</text><text x="320" y="57" class="sm" style="font-size:10.5px">seio carotídeo (IX), arco aórtico (X)</text>
+    <text x="535" y="37" class="b">Bulbo</text><text x="535" y="57" class="sm">disparo menor detectado</text>
+    <text x="535" y="175" class="b">↑ simpático</text><text x="535" y="195" class="sm">↓ vago</text>
+    <text x="320" y="175" class="b">↑ FC, ↑ força</text><text x="320" y="195" class="sm" style="font-size:10.5px">vasoconstrição arteriolar e venosa</text>
+    <text x="105" y="175" class="b">PA volta ao normal</text><text x="105" y="195" class="sm">PA = DC × RVP</text>
+   </g>
+   <g class="ln"><line x1="200" y1="41" x2="223" y2="41" marker-end="url(#mk)"/><line x1="415" y1="41" x2="438" y2="41" marker-end="url(#mk)"/><line x1="535" y1="72" x2="535" y2="146" marker-end="url(#mk)"/><line x1="440" y1="179" x2="417" y2="179" marker-end="url(#mk)"/><line x1="225" y1="179" x2="202" y2="179" marker-end="url(#mk)"/></g>
+   <line x1="105" y1="146" x2="105" y2="74" class="ln ld" marker-end="url(#mk)"/>
+  </svg></div><figcaption>Reflexo de segundos. Na hipotensão ortostática esse circuito falha e a pessoa fica tonta ou desmaia ao levantar.</figcaption></figure>
+<h3>Sistema renina-angiotensina-aldosterona, passo a passo</h3>
+  <ul>
+   <li><b>Estímulos para liberar renina</b> (células justaglomerulares da arteríola aferente): (1) ↓ pressão/fluxo na aferente (barorreceptor intrarrenal), (2) ↓ NaCl na mácula densa, (3) simpático (β1).</li>
+   <li><b>Renina</b> converte o angiotensinogênio (do fígado) em <b>angiotensina I</b>.</li>
+   <li><b>ECA</b> (enzima conversora, sobretudo no endotélio pulmonar) converte Ang I em <b>angiotensina II</b>. A ECA também degrada a bradicinina (por isso o IECA dá tosse).</li>
+   <li><b>Angiotensina II</b> (receptor AT1): <b>vasoconstrição arteriolar potente</b> (↑ RVP, ↑ PA); ↑ reabsorção de Na⁺ no proximal; contrai a eferente; estimula <b>aldosterona</b>, ADH e sede; ↑ simpático.</li>
+   <li><b>Aldosterona</b>: ↑ reabsorção de Na⁺ (e água) e ↑ secreção de K⁺ no ducto coletor → ↑ volume.</li>
+   <li><b>Resultado:</b> ↑ RVP + ↑ volume → <b>↑ PA</b>. A ativação do SRAA nunca causa vasodilatação nem ↑ excreção de sódio.</li>
+  </ul>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 400" role="img" aria-label="Cascata do SRAA: estímulos liberam renina, angiotensinogênio vira angiotensina I e depois II, com efeitos que elevam PA e volume">
+   <g class="bx"><rect x="10" y="10" width="190" height="44" rx="10" class="fs"/><rect x="225" y="10" width="190" height="44" rx="10" class="fs"/><rect x="440" y="10" width="190" height="44" rx="10" class="fs"/></g>
+   <g class="t sm" text-anchor="middle"><text x="105" y="37">↓ PA / ↓ fluxo renal</text><text x="320" y="37">↓ NaCl na mácula densa</text><text x="535" y="37">↑ simpático (β1)</text></g>
+   <g class="ln"><line x1="105" y1="54" x2="300" y2="88" marker-end="url(#mk)"/><line x1="320" y1="54" x2="320" y2="88" marker-end="url(#mk)"/><line x1="535" y1="54" x2="340" y2="88" marker-end="url(#mk)"/></g>
+   <rect x="220" y="90" width="200" height="40" rx="10" class="fy bx"/><text x="320" y="115" class="t b" text-anchor="middle">Renina (células JG)</text>
+   <g class="bx"><rect x="10" y="160" width="190" height="40" rx="10" class="fs"/><rect x="225" y="160" width="190" height="40" rx="10" class="fs"/><rect x="440" y="160" width="190" height="40" rx="10" class="fr"/></g>
+   <g class="t b" text-anchor="middle"><text x="105" y="185">Angiotensinogênio</text><text x="320" y="185">Angiotensina I</text><text x="535" y="185" class="cw">Angiotensina II</text></g>
+   <line x1="200" y1="180" x2="223" y2="180" class="ln" marker-end="url(#mk)"/><line x1="415" y1="180" x2="438" y2="180" class="ln" marker-end="url(#mk)"/>
+   <line x1="270" y1="130" x2="214" y2="172" class="la ld" marker-end="url(#ma)"/>
+   <text x="105" y="152" class="t sm cm" text-anchor="middle">(fígado)</text><text x="428" y="152" class="t sm b" text-anchor="middle">ECA (pulmão)</text><text x="440" y="200" class="t sm b ca" text-anchor="middle">IECA ✕</text>
+   <g class="ln"><line x1="535" y1="200" x2="82" y2="248" marker-end="url(#mk)"/><line x1="535" y1="200" x2="240" y2="248" marker-end="url(#mk)"/><line x1="535" y1="200" x2="398" y2="248" marker-end="url(#mk)"/><line x1="535" y1="200" x2="556" y2="248" marker-end="url(#mk)"/></g>
+   <text x="590" y="230" class="t sm b ca">BRA ✕</text>
+   <g class="bx"><rect x="10" y="250" width="145" height="56" rx="10" class="fp"/><rect x="168" y="250" width="145" height="56" rx="10" class="fp"/><rect x="326" y="250" width="145" height="56" rx="10" class="fp"/><rect x="484" y="250" width="145" height="56" rx="10" class="fp"/></g>
+   <g class="t sm" text-anchor="middle"><text x="82" y="273" class="b">Vasoconstrição</text><text x="82" y="293">↑ RVP</text><text x="240" y="273" class="b">Aldosterona</text><text x="240" y="293">retém Na⁺ e água</text><text x="398" y="273" class="b">ADH e sede</text><text x="398" y="293">↑ água</text><text x="556" y="273" class="b">Contrai eferente</text><text x="556" y="293">mantém a TFG</text></g>
+   <g class="ln"><line x1="82" y1="306" x2="250" y2="338" marker-end="url(#mk)"/><line x1="240" y1="306" x2="290" y2="338" marker-end="url(#mk)"/><line x1="398" y1="306" x2="350" y2="338" marker-end="url(#mk)"/><line x1="556" y1="306" x2="390" y2="338" marker-end="url(#mk)"/></g>
+   <rect x="170" y="340" width="300" height="40" rx="10" class="fy bx"/><text x="320" y="366" class="t b" text-anchor="middle">↑ PA e ↑ volume</text>
+   <path d="M470 360 L630 360 L630 110 L424 110" class="lr ld" marker-end="url(#mr)"/>
+   <text x="550" y="392" class="t sm cr b" text-anchor="middle">feedback: inibe a renina</text>
+  </svg></div><figcaption>IECA corta a conversão de Ang I em Ang II; BRA (losartana) bloqueia o receptor da Ang II. Tudo no SRAA aponta para ↑ PA e ↑ volume, nunca para vasodilatação ou perda de sódio.</figcaption></figure>
+<p><b>Fármacos:</b> IECA (captopril, enalapril) impedem a formação de Ang II; <b>BRA (losartana)</b> bloqueia o receptor AT1 da Ang II; espironolactona bloqueia a aldosterona.</p>
+  <p><b>Estenose de artéria renal (hipertensão renovascular):</b> o rim afetado recebe menos fluxo e <b>interpreta isso como hipotensão sistêmica</b> → libera renina sem parar, mesmo com a PA alta → hipertensão resistente.</p>
+  <p><b>Hipertensão sustentada</b> se perpetua por <b>↑ RVP + retenção renal de sódio</b> (a curva de natriurese de pressão se desloca para pressões mais altas).</p>
+  <p><b>Tópicos clínicos que já caíram:</b> síndrome metabólica (obesidade central, glicemia, PA, lipídios); meta pressórica no diabético &lt; 130 × 80 mmHg; <b>hipertensão mascarada</b> (normal no consultório, alta no MAPA/MRPA) × <b>do avental branco</b> (o contrário). No diabético hipertenso, mudança de estilo de vida e remédio começam <b>juntos</b>, não “num segundo momento”.</p>
+ </div><div class="side">
+  <div class="fx">PA = DC × RVP</div>
+  <div class="fx">Angiotensinogênio →(renina)→ Ang I →(ECA)→ Ang II → aldosterona</div>
+  <div class="trap"><strong>Cai na prova</strong>Substância do SRAA com efeito vasoconstritor mais potente: <b>angiotensina II</b>. ↓ fluxo renal → resposta inicial: <b>ativação do SRAA</b> (não inibição da renina).</div>
+  <div class="trap"><strong>Pegadinha</strong>“Aumento da excreção de sódio” e “vasodilatação” são o <b>oposto</b> do SRAA; isso é o peptídeo natriurético atrial.</div>
+ </div></div></article>
+
+ <article class="obj" id="o6-2"><header><h3>Insuficiência cardíaca, cor pulmonale e edema<small>Caiu: T27 q8, q9 · T28 q2, q6, q11, q14, q18 (discursiva)</small></h3><label class="chk"><input type="checkbox" data-k="o6-2">Revisado</label></header>
+ <div class="body"><div>
+  <p><b>Compensação neuro-hormonal:</b> quando o DC cai, o sistema ativado <b>mais precocemente é o simpático</b> (segundos: ↑ FC, ↑ contratilidade, vasoconstrição). Depois vêm o <b>SRAA</b> e o ADH, que retêm sódio e água. No começo ajudam; cronicamente pioram (↑ pós-carga, ↑ volume, remodelamento): é o ciclo vicioso que liga <b>coração e rim</b>.</p>
+  <h3>Linha fisiopatológica: hipertensão → IC → edema (modelo de resposta discursiva)</h3>
+  <figure class="ill"><div class="sc"><svg viewBox="0 0 640 400" role="img" aria-label="Cadeia da hipertensão até insuficiência cardíaca esquerda e direita, com ciclo vicioso neuro-hormonal">
+   <g class="bx"><rect x="150" y="10" width="320" height="40" rx="10" class="fs"/><rect x="150" y="62" width="320" height="40" rx="10" class="fs"/><rect x="150" y="114" width="320" height="40" rx="10" class="fp"/><rect x="150" y="166" width="320" height="40" rx="10" class="fy"/><rect x="150" y="218" width="320" height="40" rx="10" class="fy"/></g>
+   <g class="t b" text-anchor="middle"><text x="310" y="36">HAS crônica: ↑ pós-carga</text><text x="310" y="88">Hipertrofia concêntrica do VE</text><text x="310" y="140">↓ VS · ↓ FE · ↓ DC</text><text x="310" y="192">↑ simpático + SRAA + ADH</text><text x="310" y="244">Retém Na⁺ e água · vasoconstrição</text></g>
+   <g class="ln"><line x1="310" y1="50" x2="310" y2="60" marker-end="url(#mk)"/><line x1="310" y1="102" x2="310" y2="112" marker-end="url(#mk)"/><line x1="310" y1="154" x2="310" y2="164" marker-end="url(#mk)"/><line x1="310" y1="206" x2="310" y2="216" marker-end="url(#mk)"/><line x1="290" y1="258" x2="165" y2="288" marker-end="url(#mk)"/><line x1="330" y1="258" x2="475" y2="288" marker-end="url(#mk)"/></g>
+   <path d="M470 238 L560 238 L560 30 L474 30" class="lr ld" marker-end="url(#mr)"/>
+   <text transform="translate(582 134) rotate(-90)" class="t sm b cr" text-anchor="middle">ciclo vicioso</text>
+   <g class="bx"><rect x="10" y="290" width="300" height="76" rx="10" class="fq"/><rect x="330" y="290" width="300" height="76" rx="10" class="fq"/></g>
+   <g class="t" text-anchor="middle"><text x="160" y="314" class="b">IC esquerda</text><text x="160" y="334" class="sm">↑ pressão no capilar pulmonar</text><text x="160" y="354" class="sm">edema pulmonar · dispneia · DPN</text><text x="480" y="314" class="b">IC direita</text><text x="480" y="334" class="sm">↑ PVC → ↑ pressão hidrostática</text><text x="480" y="354" class="sm">edema periférico · jugular</text></g>
+   <line x1="296" y1="378" x2="344" y2="378" class="ln" marker-end="url(#mk)"/><text x="320" y="396" class="t sm cm" text-anchor="middle">sobrecarrega o VD</text>
+  </svg></div><figcaption>Use este desenho como roteiro da questão discursiva: cada caixa é uma frase da sua resposta.</figcaption></figure>
+
+  <ol>
+   <li>HAS crônica → ↑ <b>pós-carga</b> do VE.</li>
+   <li>VE faz <b>hipertrofia concêntrica</b> → parede rígida → disfunção <b>diastólica</b> (enche mal).</li>
+   <li>Com o tempo, o músculo falha → disfunção <b>sistólica</b> → ↓ VS, ↓ FE, ↓ DC.</li>
+   <li>↓ DC → ↓ perfusão renal → <b>simpático + SRAA + ADH</b> → vasoconstrição (mais pós-carga) e retenção de Na⁺ e água (mais volume).</li>
+   <li>↑ pressão de enchimento do VE → ↑ pressão no AE e no capilar pulmonar (&gt; ≈ 28 mmHg) → <b>edema pulmonar</b>: dispneia, ortopneia, <b>dispneia paroxística noturna</b> (deitado, o líquido das pernas volta à circulação central).</li>
+   <li>A congestão pulmonar sobrecarrega o VD → IC direita → ↑ pressão venosa central → ↑ <b>pressão hidrostática venosa e capilar sistêmica</b> → <b>edema periférico</b>, turgência jugular, hepatomegalia, ascite.</li>
+  </ol>
+  <ul>
+   <li><b>Mecanismo da dispneia na IC esquerda:</b> líquido no interstício e nos alvéolos → <b>↓ complacência pulmonar</b>, ↑ espessura da membrana (pior difusão), estímulo de receptores J.</li>
+   <li><b>Edema periférico na IC:</b> a alteração principal é o <b>↑ da pressão hidrostática venosa/capilar</b> (não oncótica).</li>
+   <li><b>Cor pulmonale:</b> doença pulmonar crônica (DPOC) → hipóxia → <b>vasoconstrição hipóxica</b> difusa → <b>hipertensão pulmonar</b> → <b>hipertrofia e dilatação do VD</b> → edema de MMII, turgência jugular.</li>
+   <li><b>Síndrome cardiorrenal:</b> IC → ↓ perfusão renal → ↓ TFG → creatinina e ureia sobem, retenção hídrica, <b>hipercalemia</b>.</li>
+  </ul>
+  <p><b>Pré-carga e pós-carga na clínica:</b> ↑ pré-carga (dentro do normal) ↑ VS pelo Frank-Starling; no coração doente, o excesso só congestiona. ↑ pós-carga (HAS, estenose aórtica) ↓ VS e ↓ FE e leva à hipertrofia. Diuréticos ↓ pré-carga; vasodilatadores e IECA/BRA ↓ pós-carga. <b>Exercício:</b> DC sobe por ↑ FC <b>e</b> ↑ VS (simpático + mais retorno venoso pela bomba muscular), enquanto a RVP muscular cai.</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>IC esquerda → pulmão (dispneia, DPN). IC direita → sistêmico (edema de MMII, jugular, fígado). Cor pulmonale = VD por doença pulmonar.</div>
+  <div class="trap"><strong>Pegadinha</strong>Na IC, o 1º sistema compensatório é o <b>simpático</b>, não o parassimpático.</div>
+ </div></div></article>
+
+ <article class="obj" id="o6-3"><header><h3>Pleura, controle da respiração e dispneia<small>Caiu: T27 q5, q6, q7, q10, q11, q12 · T28 q4, q13, q19 (discursiva)</small></h3><label class="chk"><input type="checkbox" data-k="o6-3">Revisado</label></header>
+ <div class="body"><div>
+  <h3 style="margin-top:6px">Derrame pleural e pneumotórax</h3>
+  <ul>
+   <li><b>Derrame pleural</b> = líquido em excesso na cavidade pleural. Mecanismos (Starling): ↑ pressão hidrostática capilar (IC), ↓ pressão oncótica (hipoalbuminemia), <b>↑ permeabilidade capilar inflamatória</b> (pneumonia, câncer → exsudato) e <b>obstrução da drenagem linfática</b>. Exame: <b>macicez</b> à percussão, ↓ murmúrio vesicular e ↓ frêmito.</li>
+   <li><b>Pneumotórax</b> = <b>ar no espaço pleural</b> (trauma, bolha rota). Pressão pleural vira atmosférica → pulmão colapsa por retração elástica. Exame: <b>hipertimpanismo</b>, ↓ murmúrio.</li>
+   <li><b>Consolidação (pneumonia):</b> macicez, crepitações, ↑ frêmito. Agente mais comum da pneumonia adquirida na comunidade: <i>Streptococcus pneumoniae</i>.</li>
+  </ul>
+    <figure class="ill"><div class="sc"><svg viewBox="0 0 640 262" role="img" aria-label="Derrame pleural com líquido na base do hemitórax e pneumotórax com ar ao redor do pulmão colapsado">
+   <rect x="30" y="20" width="260" height="180" rx="40" class="fs bx"/>
+   <rect x="45" y="35" width="230" height="110" rx="35" class="fp"/>
+   <path d="M38 150 Q160 125 282 150 L282 186 Q160 204 38 186 Z" class="fq"/>
+   <text x="160" y="95" class="t b" text-anchor="middle">pulmão</text><text x="160" y="176" class="t b cb" text-anchor="middle">líquido</text>
+   <text x="160" y="226" class="t b" text-anchor="middle">Derrame pleural</text><text x="160" y="246" class="t sm" text-anchor="middle">macicez · ↓ murmúrio · ↓ frêmito</text>
+   <rect x="350" y="20" width="260" height="180" rx="40" class="fs bx"/>
+   <ellipse cx="545" cy="110" rx="50" ry="70" class="fp bx"/>
+   <text x="545" y="115" class="t sm b" text-anchor="middle">pulmão</text><text x="440" y="100" class="t b cb" text-anchor="middle">ar</text>
+   <g class="lr"><line x1="470" y1="60" x2="498" y2="74" marker-end="url(#mr)"/><line x1="462" y1="160" x2="494" y2="146" marker-end="url(#mr)"/></g>
+   <text x="480" y="226" class="t b" text-anchor="middle">Pneumotórax</text><text x="480" y="246" class="t sm" text-anchor="middle">hipertimpanismo · ↓ murmúrio</text>
+  </svg></div><figcaption>No derrame o líquido se acumula embaixo (gravidade) e o som fica maciço. No pneumotórax o ar no espaço pleural deixa o pulmão colapsar e o som fica hipertimpânico.</figcaption></figure>
+<h3>Controle da respiração</h3>
+  <ul>
+   <li>Centro respiratório no <b>bulbo e ponte</b> (grupo respiratório dorsal = inspiração; ventral; pneumotáxico limita a inspiração).</li>
+   <li><b>Quimiorreceptores centrais</b> (bulbo): respondem ao H⁺ formado pelo CO₂ que atravessa a barreira hematoencefálica. <b>↑ PCO₂ arterial é o estímulo mais potente</b> para ↑ ventilação no indivíduo saudável (ex.: maratonista no sprint final).</li>
+   <li><b>Quimiorreceptores periféricos</b> (corpos carotídeos, via glossofaríngeo; aórticos, via vago): principais sensores de <b>hipoxemia</b> (PaO₂ &lt; 60–70 mmHg); também respondem a CO₂ e H⁺.</li>
+   <li>Inspiração tranquila: <b>diafragma</b>, inervado pelo <b>nervo frênico (C3–C5)</b>: lesão medular alta → precisa de ventilação mecânica.</li>
+  </ul>
+  <h3>Dispneia</h3>
+  <p>Sensação desconfortável de respirar, resultado da <b>integração pelo SNC</b> de estímulos <b>químicos</b> (O₂, CO₂, pH) e <b>mecânicos</b> (receptores das vias aéreas, do pulmão e da parede torácica, músculos respiratórios). Não depende só da PaO₂ nem só do CO₂. Sinais: taquipneia, uso de musculatura acessória (ECM, escalenos), tiragem de fúrcula e intercostal, batimento de asa nasal, fala entrecortada.</p>
+  <h3>Insuficiência respiratória aguda: integração (modelo de resposta discursiva)</h3>
+  <p><b>Ventilação</b> (ar chega aos alvéolos) → <b>perfusão</b> (sangue chega aos capilares) → equilíbrio <b>V/Q</b> → <b>difusão</b> pela membrana (área, espessura, gradiente) → <b>transporte</b> pela Hb (97% do O₂; curva sigmoide) e do CO₂ (bicarbonato). Na IRpA, qualquer elo falha: hipoventilação (↑ PaCO₂), V/Q baixo ou shunt (pneumonia, edema; hipoxemia que pouco melhora com O₂), barreira de difusão espessa (edema, fibrose), ou Hb baixa/bloqueada (anemia, CO). Resultado: hipoxemia ± hipercapnia → quimiorreceptores → taquipneia e dispneia.</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Derrame = <b>macicez</b>; pneumotórax = <b>hipertimpanismo</b>. Estímulo mais potente da ventilação = <b>↑ PCO₂</b>.</div>
+  <div class="trap"><strong>Pegadinha</strong>“Exclusivamente” e “apenas” nas alternativas de dispneia ou quimiorreceptores costumam estar erradas.</div>
+ </div></div></article>
+
+ <article class="obj" id="o6-4"><header><h3>Insuficiência renal aguda × crônica; pré-renal, renal e pós-renal<small>Caiu: T27 q16, q18, q19 · T28 q14</small></h3><label class="chk"><input type="checkbox" data-k="o6-4">Revisado</label></header>
+ <div class="body"><div>
+  <ul>
+   <li><b>IRA (lesão renal aguda):</b> queda <b>rápida</b> da TFG (horas a dias); creatinina e ureia sobem; oligúria frequente.</li>
+   <li><b>DRC:</b> perda <b>gradual e progressiva</b> (&gt; 3 meses), sintomas ao longo do tempo. Pode “agudizar” (DRC descompensada).</li>
+  </ul>
+  <div class="scroll"><table>
+   <thead><tr><th>Tipo</th><th>Onde está o problema</th><th>Exemplos</th><th>Conduta-chave</th></tr></thead>
+   <tbody>
+    <tr><td><b>Pré-renal</b></td><td>Antes do rim: ↓ perfusão (rim íntegro)</td><td>Desidratação, hemorragia, choque, IC grave</td><td>Restaurar perfusão (volume se hipovolêmico)</td></tr>
+    <tr><td><b>Renal (intrínseca)</b></td><td>No parênquima</td><td>Necrose tubular aguda, glomerulonefrite, nefrotóxicos</td><td>Tratar a causa; diálise se indicação</td></tr>
+    <tr><td><b>Pós-renal</b></td><td>Depois do rim: obstrução</td><td>Cálculo bilateral, hiperplasia prostática</td><td>Desobstruir (sonda vesical, cateter)</td></tr>
+   </tbody></table></div>
+  <p style="margin-top:12px"><b>Diálise de urgência</b> (mnemônico AEIOU): Acidose grave, distúrbio Eletrolítico (<b>hipercalemia</b> refratária), Intoxicação, sobrecarga de volume (Overload) refratária, Uremia sintomática.</p>
+  <p><b>Leitura do caso da T28 q14:</b> paciente com IC de FE reduzida, edemaciado, creatinina 1,8 → 3,8, K⁺ 6,0, rins de tamanho normal e sem obstrução: não é pós-renal (sem obstrução) e não se faz expansão volêmica em quem está edemaciado. A resposta esperada era a de função renal em queda rápida com hipercalemia, considerando diálise de urgência.</p>
+  <p><b>Cálculo renal (caso João, T27):</b> dor em cólica no flanco irradiando para região inguinal e genitais, hematúria; cálculo na <b>junção ureteropélvica</b> dilata as estruturas a montante (hidronefrose; ↑ pressão na cápsula de Bowman → ↓ TFG daquele rim). <b>Hilo renal</b> = borda medial côncava por onde passam ureter (pelve), vasos e nervos. Antes da pelve a urina passa pelos <b>cálices menores e maiores</b>.</p>
+ </div><div class="side">
+  <div class="trap"><strong>Cai na prova</strong>Pré = antes de chegar ao rim; renal = no rim; pós = depois (obstrução).</div>
+  <div class="trap"><strong>Pegadinha</strong>IRA = rápida; DRC = gradual. “DRC resulta em perda rápida” é falso.</div>
+ </div></div></article>
+</div></section>
+
+<!-- ===================== PROVAS COMENTADAS ===================== -->
+<section class="band" id="provas" style="border-top:6px solid var(--ambk)"><div class="wrap">
+ <h2>Provas anteriores comentadas</h2>
+ <p class="sub">Gabarito esperado com o porquê. Onde a marcação a caneta da prova era diferente, a linha avisa.</p>
+ <h3>T28</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Q</th><th>Resposta</th><th>Por quê</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>B, membrana basal glomerular</td><td>É a principal barreira (tamanho e carga negativa). <b>Atenção:</b> a marcação na prova estava em A (epitélio tubular), que não faz parte da barreira de filtração.</td></tr>
+   <tr><td>2</td><td>C, ↑ pressão hidrostática venosa</td><td>Congestão retrógrada eleva a pressão capilar sistêmica.</td></tr>
+   <tr><td>3</td><td>B, interpreta ↓ fluxo como hipotensão</td><td>Barorreceptor intrarrenal e mácula densa “enxergam” hipoperfusão.</td></tr>
+   <tr><td>4</td><td>B, ↑ permeabilidade capilar inflamatória</td><td>Pneumonia gera exsudato.</td></tr>
+   <tr><td>5</td><td>B, ↑ resistência vascular e retenção renal de Na⁺</td><td>Os dois fatores de PA = DC × RVP no longo prazo.</td></tr>
+   <tr><td>6</td><td>B, ativação do SRAA</td><td>Liga coração e rim no ciclo vicioso.</td></tr>
+   <tr><td>7</td><td>A, DC e resistência periférica</td><td>PA = DC × RVP.</td></tr>
+   <tr><td>8</td><td>B, ativação do SRAA</td><td><b>Atenção:</b> a marcação estava em A (inibição da renina); o certo é o oposto, ↓ fluxo estimula renina.</td></tr>
+   <tr><td>9</td><td>B, pressão hidrostática glomerular</td><td>≈ 60 mmHg, a única grande força a favor.</td></tr>
+   <tr><td>10</td><td>B, FC × VS</td><td>DC = FC × VS.</td></tr>
+   <tr><td>11</td><td>B, simpático</td><td><b>Atenção:</b> a marcação estava em A (parassimpático). Na IC o primeiro a ativar é o simpático.</td></tr>
+   <tr><td>12</td><td>B, regulação do volume de Na⁺ e água</td><td>Natriurese de pressão e SRAA.</td></tr>
+   <tr><td>13</td><td>C, integração de estímulos químicos e mecânicos</td><td>As outras usam “exclusivamente” ou “apenas”.</td></tr>
+   <tr><td>14</td><td>C (gabarito provável)</td><td>Sem obstrução (não é pós-renal), edemaciado (não expandir volume), K⁺ 6,0 com creatinina dobrando: considerar diálise de urgência.</td></tr>
+   <tr><td>15</td><td>C, ↑ FC e ↑ VS</td><td>DC = FC × VS, ambos sobem no exercício.</td></tr>
+   <tr><td>16</td><td>C, vasoconstrição e ↑ PA pela Ang II</td><td><b>Atenção:</b> a marcação estava em D (↑ excreção de Na⁺); a aldosterona faz o contrário, retém Na⁺.</td></tr>
+   <tr><td>17</td><td>Discursiva</td><td>Use o bloco “Pré-carga e pós-carga na clínica” acima: defina cada uma, o efeito no VS, no DC e na FE, e dê exemplos (HAS, estenose aórtica, hipovolemia, IC).</td></tr>
+   <tr><td>18</td><td>Discursiva</td><td>Use a “linha fisiopatológica HAS → IC → edema” acima.</td></tr>
+   <tr><td>19</td><td>Discursiva</td><td>Use “Insuficiência respiratória aguda: integração”.</td></tr>
+   <tr><td>20</td><td>Contração isovolumétrica</td><td>Início da sístole, todas as valvas fechadas, pressão sobe sem mudar volume. Escreva o nome exato da fase, não só “sístole”.</td></tr>
+  </tbody></table></div>
+ <h3>T27</h3>
+ <div class="scroll"><table>
+  <thead><tr><th>Q</th><th>Resposta</th><th>Por quê</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td>D, nó sinoatrial</td><td>Marca-passo natural, maior frequência intrínseca.</td></tr>
+   <tr><td>2</td><td>B, pressão do AE &gt; VE</td><td>Valvas abrem passivamente por gradiente.</td></tr>
+   <tr><td>3</td><td>C, leva sangue desoxigenado do VD aos pulmões</td><td>Baixa pressão, baixa resistência.</td></tr>
+   <tr><td>4</td><td>D, ↑ simpático: vasoconstrição e taquicardia</td><td>Barorreflexo diante de queda da PA.</td></tr>
+   <tr><td>5</td><td>C, diafragma</td><td>Frênico C3–C5.</td></tr>
+   <tr><td>6</td><td>D, curta distância e grande área</td><td>Lei de Fick; enfisema reduz a área.</td></tr>
+   <tr><td>7</td><td>B, ↑ PCO₂ arterial</td><td>Quimiorreceptores centrais.</td></tr>
+   <tr><td>8</td><td>B, edema pulmonar e ↓ complacência</td><td>IC esquerda → congestão pulmonar.</td></tr>
+   <tr><td>9</td><td>C, hipertrofia e dilatação do VD</td><td>Cor pulmonale por hipertensão pulmonar.</td></tr>
+   <tr><td>10</td><td>C, <i>S. pneumoniae</i></td><td>Agente mais comum da pneumonia comunitária.</td></tr>
+   <tr><td>11</td><td>C, espaço pleural</td><td>Pneumotórax.</td></tr>
+   <tr><td>12</td><td>D, obstrução da drenagem linfática</td><td>Os linfáticos drenam a pleura; as outras alternativas invertem o sentido (↓ hidrostática, ↑ oncótica plasmática, ↓ permeabilidade reduziriam o líquido).</td></tr>
+   <tr><td>13</td><td>A, ↑ diâmetro diminui muito a resistência</td><td>Poiseuille: r⁴.</td></tr>
+   <tr><td>14</td><td>A, vasoconstrição + volume; disfunção → HAS e doença renal</td><td>Resumo do SRAA.</td></tr>
+   <tr><td>15</td><td>B, I e II</td><td>Síndrome metabólica e meta &lt; 130/80; hipertensão mascarada. III é falsa: o tratamento não se adia.</td></tr>
+   <tr><td>16</td><td>A, V F V</td><td>IRA rápida; DRC gradual.</td></tr>
+   <tr><td>17</td><td>Angiotensina II</td><td>Alvo da losartana (receptor AT1).</td></tr>
+   <tr><td>18</td><td>Hilo renal</td><td>Borda medial côncava.</td></tr>
+   <tr><td>19</td><td>Cálices menores e maiores</td><td>Papila → cálice menor → maior → pelve.</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<!-- ===================== NÚMEROS ===================== -->
+<section class="band" id="numeros" style="border-top:6px solid var(--blue)"><div class="wrap">
+ <h2>Números-chave para a última revisão</h2>
+ <p class="sub">Valores de referência do Guyton (adulto jovem em repouso). Leia em voz alta antes de entrar na prova.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Grandeza</th><th class="n">Valor</th><th>Grandeza</th><th class="n">Valor</th></tr></thead>
+  <tbody>
+   <tr><td>Débito cardíaco</td><td class="n">5 L/min</td><td>TFG</td><td class="n">125 mL/min</td></tr>
+   <tr><td>Índice cardíaco</td><td class="n">3 L/min/m²</td><td>Filtrado/dia</td><td class="n">180 L</td></tr>
+   <tr><td>Volume sistólico</td><td class="n">70 mL</td><td>Fluxo sanguíneo renal</td><td class="n">1100 mL/min</td></tr>
+   <tr><td>VDF / VSF</td><td class="n">120 / 50 mL</td><td>Fração de filtração</td><td class="n">≈ 20%</td></tr>
+   <tr><td>Fração de ejeção</td><td class="n">≈ 60%</td><td>Pressão efetiva de filtração</td><td class="n">10 mmHg</td></tr>
+   <tr><td>PA aórtica</td><td class="n">120/80</td><td>Osmolaridade plasmática</td><td class="n">300 mOsm/L</td></tr>
+   <tr><td>Artéria pulmonar</td><td class="n">25/8</td><td>Urina (faixa)</td><td class="n">50–1200 mOsm/L</td></tr>
+   <tr><td>Pmes</td><td class="n">7 mmHg</td><td>Volume corrente</td><td class="n">500 mL</td></tr>
+   <tr><td>Retardo no nó AV</td><td class="n">≈ 0,13 s</td><td>CRF / CV / CPT</td><td class="n">2300 / 4600 / 5800</td></tr>
+   <tr><td>Nó SA / AV / Purkinje</td><td class="n">70–80 / 40–60 / 15–40</td><td>Ventilação alveolar</td><td class="n">4,2 L/min</td></tr>
+   <tr><td>Oncótica do plasma</td><td class="n">28 mmHg</td><td>Pleural (repouso)</td><td class="n">−5 cmH₂O</td></tr>
+   <tr><td>Capilar sistêmico</td><td class="n">30 → 10 mmHg</td><td>PAO₂ / PaO₂ / PvO₂</td><td class="n">104 / 95 / 40</td></tr>
+   <tr><td>Linfa</td><td class="n">2–3 L/dia</td><td>PCO₂ alveolar / venosa</td><td class="n">40 / 45</td></tr>
+   <tr><td>Hematócrito</td><td class="n">40–45%</td><td>P50 da Hb</td><td class="n">≈ 26 mmHg</td></tr>
+   <tr><td>RPT</td><td class="n">1 PRU</td><td>O₂ por g de Hb</td><td class="n">1,34 mL</td></tr>
+   <tr><td>Autorregulação renal</td><td class="n">75–160 mmHg</td><td>V/Q</td><td class="n">≈ 0,8</td></tr>
+  </tbody></table></div>
+ <h3>Estratégia para a tutoria</h3>
+ <ul>
+  <li>Para cada objetivo, treine falar em 1 minuto: <b>definição → mecanismo → número → exemplo clínico</b>.</li>
+  <li>Use as setas de causa e efeito (↑ isto → ↓ aquilo) e desenhe: alça pressão-volume, néfron com %, curva da Hb, pilha de volumes.</li>
+  <li>Conecte os problemas: DC (P2) = soma dos fluxos (P1); rim recebe 22% do DC (P3); pulmão recebe 100% do DC (P4–5); vasoconstrição hipóxica (P4) corrige V/Q (P5).</li>
+ </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">Guia de estudo baseado no Tratado de Fisiologia Médica (Guyton & Hall) e em livros-texto de anatomia; valores aproximados de referência. Confira com o seu material e com a edição que a sua faculdade usa. Boa prova!</div></footer>
+
+<script>
+{
+ const boxes=[...document.querySelectorAll('.chk input')];
+ const prog=document.getElementById('prog');
+ let saved={};
+ try{saved=JSON.parse(localStorage.getItem('mod2-revisado')||'{}')}catch(e){saved={}}
+ const upd=()=>{const n=boxes.filter(b=>b.checked).length;prog.textContent=n+' de '+boxes.length+' revisados'};
+ boxes.forEach(b=>{b.checked=!!saved[b.dataset.k];b.addEventListener('change',()=>{saved[b.dataset.k]=b.checked;try{localStorage.setItem('mod2-revisado',JSON.stringify(saved))}catch(e){}upd()})});
+ upd();
+
+ const s=document.getElementById('odcs');
+ const hill=(p,p50)=>{const n=2.7;return Math.pow(p,n)/(Math.pow(p,n)+Math.pow(p50,n))};
+ const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const m={l:44,r:14,t:16,b:40};const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const x=p=>m.l+p/110*iw,y=v=>m.t+(1-v)*ih;
+  const path=p50=>{let d='';for(let p=0;p<=110;p+=1){d+=(p?'L':'M')+x(p).toFixed(1)+' '+y(hill(p,p50)).toFixed(1)}return d};
+  const tx=W<360?[0,40,80]:[0,20,40,60,80,100];
+  let g='';
+  [0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+5}" text-anchor="end" font-size="13" fill="var(--mut)">${v*100}</text>`});
+  tx.forEach(p=>{g+=`<text x="${x(p)}" y="${H-m.b+18}" text-anchor="middle" font-size="13" fill="var(--mut)">${p}</text>`});
+  g+=`<text x="${m.l+iw/2}" y="${H-6}" text-anchor="middle" font-size="13" fill="var(--mut)">PO₂ (mmHg) · eixo vertical: saturação %</text>`;
+  g+=`<path d="${path(32)}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+  g+=`<path d="${path(26)}" fill="none" stroke="var(--red)" stroke-width="3.5"/>`;
+  const pv=[x(40),y(hill(40,26))],pa=[x(100),y(hill(100,26))];
+  g+=`<circle cx="${pv[0]}" cy="${pv[1]}" r="6" fill="var(--blue)"/><text x="${pv[0]+10}" y="${pv[1]+20}" font-size="14" fill="var(--ink)">venoso</text>`;
+  g+=`<circle cx="${pa[0]}" cy="${pa[1]}" r="6" fill="var(--red)"/><text x="${pa[0]-8}" y="${pa[1]+22}" text-anchor="end" font-size="14" fill="var(--ink)">arterial</text>`;
+  g+=`<text x="${m.l+8}" y="${m.t+20}" font-size="14" fill="var(--blue)">tracejada: desvio à direita</text><text x="${m.l+8}" y="${m.t+38}" font-size="14" fill="var(--blue)">↑CO₂ ↑H⁺ ↑temp ↑2,3-BPG</text>`;
+  s.innerHTML=g;
+ };
+ const ro=new ResizeObserver(draw);ro.observe(s);draw();
+}
+</script>
+</body>
+</html>
